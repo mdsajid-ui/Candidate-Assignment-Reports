@@ -294,18 +294,20 @@ class AssignmentProcessor:
         }
 
     @staticmethod
-    def render_svg_donut(percent: float, stroke_color: str, center_top: str, center_bottom: str, size: int = 95) -> str:
+    def render_svg_donut(percent: float, stroke_color: str, center_top: str, center_bottom: str, size: int = 95, dark_bg: bool = False) -> str:
         """Renders pure self-contained inline vector SVG donut chart for email & web clients."""
         radius = 38
         circumference = 238.76104
         p = max(0.0, min(100.0, float(percent)))
         offset = circumference * (1.0 - p / 100.0)
+        track_stroke = "rgba(255,255,255,0.18)" if dark_bg else "#e2e8f0"
+        text_fill = "#ffffff" if dark_bg else "#0f172a"
         return f"""<svg width="{size}" height="{size}" viewBox="0 0 100 100" style="display:inline-block; vertical-align:middle;">
-            <circle cx="50" cy="50" r="{radius}" fill="transparent" stroke="#e2e8f0" stroke-width="8"></circle>
+            <circle cx="50" cy="50" r="{radius}" fill="transparent" stroke="{track_stroke}" stroke-width="8"></circle>
             <circle cx="50" cy="50" r="{radius}" fill="transparent" stroke="{stroke_color}" stroke-width="8"
                 stroke-dasharray="{circumference:.2f}" stroke-dashoffset="{offset:.2f}"
                 stroke-linecap="round" transform="rotate(-90 50 50)"></circle>
-            <text x="50" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="800" fill="#0f172a">{center_top}</text>
+            <text x="50" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="800" fill="{text_fill}">{center_top}</text>
             <text x="50" y="63" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="{stroke_color}">{center_bottom}</text>
         </svg>"""
 
@@ -346,8 +348,8 @@ class AssignmentProcessor:
         ml_center_bot = "PROJECT" if ml_m["completed"] else "PENDING"
         ml_donut = self.render_svg_donut(ml_m["percent"], ml_m["color"], ml_center_top, ml_center_bot)
 
-        # Overall Readiness Gauge Donut
-        readiness_gauge = self.render_svg_donut(readiness_pct, "#38bdf8", f"{int(readiness_pct)}%", "READY", size=90)
+        # Overall Readiness Gauge Donut (on dark navy hero card)
+        readiness_gauge = self.render_svg_donut(readiness_pct, "#38bdf8", f"{int(readiness_pct)}%", "READY", size=90, dark_bg=True)
 
         # Table rows of submissions
         rows_html = ""
@@ -397,8 +399,10 @@ class AssignmentProcessor:
                             <table width="100%" border="0" cellspacing="0" cellpadding="0">
                                 <tr>
                                     <td>
-                                        <div style="margin-bottom:12px;">
-                                            <img src="https://raw.githubusercontent.com/mdsajid-ui/Candidate-Assignment-Reports/main/dv_logo.png" alt="DV Analytics" style="height:36px; width:auto; display:inline-block; filter:brightness(1.05);">
+                                        <div style="margin-bottom:14px;">
+                                            <span style="display:inline-block; background:#ffffff; padding:6px 12px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.18);">
+                                                <img src="https://raw.githubusercontent.com/mdsajid-ui/Candidate-Assignment-Reports/main/dv_logo.png" alt="DV Analytics" style="height:30px; width:auto; display:block;">
+                                            </span>
                                         </div>
                                         <div style="display:inline-block; background:rgba(239, 83, 35, 0.15); border:1px solid rgba(239, 83, 35, 0.4); border-radius:20px; padding:3px 12px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; color:#ffedd5;">
                                             <span style="display:inline-block; width:6px; height:6px; background:#ef5323; border-radius:50%; margin-right:6px;"></span>Certified Industrial Performance Report &bull; LMS Transcript

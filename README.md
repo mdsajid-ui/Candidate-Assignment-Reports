@@ -33,9 +33,9 @@ You can copy `.env.example` to `.env` in the root folder:
 ```bash
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
-SMTP_USER=skabdulsajid8144@gmail.com
+SMTP_USER=mentors@dvdataanalytics.com
 SMTP_PASS=your-16-char-app-password
-SMTP_SENDER_NAME=SK Sajid | DV Analytics Mentorship Team
+SMTP_SENDER_NAME=DV Analytics Academic Team
 ```
 When configured, the backend automatically uses these settings for all dispatches.
 
@@ -72,16 +72,6 @@ When configured, the backend automatically uses these settings for all dispatche
 1. Clone or download this repository.
 2. Double-click **`run.bat`** in the project folder.
 3. Your default web browser will automatically open [http://127.0.0.1:5000](http://127.0.0.1:5000).
-
-### Method 3: Command Line
-```bash
-# 1. Install dependencies
-pip install -r requirements.txt
-
-# 2. Run the application
-py app.py
-```
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
 
 ### Method 3: Command Line
 ```bash

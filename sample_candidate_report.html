@@ -4,12 +4,60 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certified Student Performance Transcript &bull; SK SAJID</title>
+    <style>
+        .print-toolbar {
+            max-width: 740px;
+            margin: 0 auto 14px auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+        }
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        .print-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        @media print {
+            body { background: #ffffff !important; }
+            .no-print { display: none !important; }
+            .outer-table { background: #ffffff !important; padding: 0 !important; }
+            .report-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; border-radius: 8px !important; }
+        }
+    </style>
 </head>
-<body style="margin:0; padding:0; background-color:#0b0f19; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#0b0f19; padding:32px 12px;">
+<body style="margin:0; padding:0; background-color:#0b1020; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+    <table class="outer-table" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#0b1020; padding:24px 12px 40px;">
         <tr>
             <td align="center">
-                <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width:740px; background:#ffffff; border-radius:18px; overflow:hidden; box-shadow:0 25px 50px -12px rgba(0,0,0,0.45); border:1px solid #1e293b;">
+                <!-- Screen-only Utility Toolbar -->
+                <div class="print-toolbar no-print">
+                    <a href="index.html" class="print-btn" style="background:rgba(255,255,255,0.12); color:#f1f5f9; border:1px solid rgba(255,255,255,0.18);">
+                        &larr; Back to Portal
+                    </a>
+                    <div style="font-size:11px; color:#cbd5e1; font-weight:600; letter-spacing:0.2px;">
+                        Official Executive Transcript Template
+                    </div>
+                    <button type="button" onclick="window.print()" class="print-btn" style="background:#ef5323; color:#ffffff;">
+                        Print / Save PDF
+                    </button>
+                </div>
+
+                <table class="report-card" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width:740px; background:#ffffff; border-radius:18px; overflow:hidden; box-shadow:0 25px 50px -12px rgba(0,0,0,0.45); border:1px solid #1e293b;">
                     
                     <!-- Top Institutional Accent Bar -->
                     <tr>
@@ -22,8 +70,10 @@
                             <table width="100%" border="0" cellspacing="0" cellpadding="0">
                                 <tr>
                                     <td width="60%" style="vertical-align:middle;">
-                                        <div style="margin-bottom:12px;">
-                                            <img src="dv_logo.png" alt="DV Analytics" style="height:36px; width:auto; display:inline-block; filter:brightness(1.05);" onerror="this.src='https://raw.githubusercontent.com/mdsajid-ui/Candidate-Assignment-Reports/main/dv_logo.png'">
+                                        <div style="margin-bottom:14px;">
+                                            <span style="display:inline-block; background:#ffffff; padding:6px 12px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.18);">
+                                                <img src="dv_logo.png" alt="DV Analytics" style="height:30px; width:auto; display:block;" onerror="this.src='https://raw.githubusercontent.com/mdsajid-ui/Candidate-Assignment-Reports/main/dv_logo.png'">
+                                            </span>
                                         </div>
                                         <div style="display:inline-block; background:rgba(239, 83, 35, 0.15); border:1px solid rgba(239, 83, 35, 0.4); border-radius:20px; padding:3px 12px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; color:#ffedd5;">
                                             <span style="display:inline-block; width:6px; height:6px; background:#ef5323; border-radius:50%; margin-right:6px;"></span>Certified Industrial LMS Transcript
@@ -106,11 +156,11 @@
                                     </td>
                                     <td width="115" align="center" style="vertical-align:middle;">
                                         <svg width="92" height="92" viewBox="0 0 100 100" style="display:inline-block; vertical-align:middle;">
-            <circle cx="50" cy="50" r="38" fill="transparent" stroke="#e2e8f0" stroke-width="8"></circle>
+            <circle cx="50" cy="50" r="38" fill="transparent" stroke="rgba(255,255,255,0.18)" stroke-width="8"></circle>
             <circle cx="50" cy="50" r="38" fill="transparent" stroke="#38bdf8" stroke-width="8"
                 stroke-dasharray="238.76" stroke-dashoffset="83.09"
                 stroke-linecap="round" transform="rotate(-90 50 50)"></circle>
-            <text x="50" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="800" fill="#0f172a">65%</text>
+            <text x="50" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="15" font-weight="800" fill="#ffffff">65%</text>
             <text x="50" y="63" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="10" font-weight="700" fill="#38bdf8">READY</text>
         </svg>
                                     </td>
@@ -498,11 +548,11 @@
                                     Mr. Sajid (+91 8431424165) &bull; Mrs. Lakshmi (+91 7907991738) &bull; Mr. Ajith (+91 9916000655)
                                 </div>
                                 <div>
-                                    <a href="https://wa.me/918431424165?text=Hi%20Sajid,%20I%20have%20a%20query%20regarding%20my%20assignment%20report" target="_blank" style="display:inline-block; background:#25d366; color:#ffffff; font-size:11px; font-weight:800; text-decoration:none; padding:8px 18px; border-radius:8px; margin-right:8px;">
-                                        💬 Chat on WhatsApp
+                                    <a href="https://wa.me/918431424165?text=Hi%20Sajid,%20I%20have%20a%20query%20regarding%20my%20assignment%20report" target="_blank" style="display:inline-block; background:#16a34a; color:#ffffff; font-size:11px; font-weight:700; text-decoration:none; padding:9px 18px; border-radius:8px; margin-right:8px;">
+                                        WhatsApp Support Desk
                                     </a>
-                                    <a href="https://dvanalyticsmds.in" target="_blank" style="display:inline-block; background:#485d8b; color:#ffffff; font-size:11px; font-weight:800; text-decoration:none; padding:8px 18px; border-radius:8px;">
-                                        📁 Academic Portal
+                                    <a href="https://dvanalyticsmds.in" target="_blank" style="display:inline-block; background:#25316d; color:#ffffff; font-size:11px; font-weight:700; text-decoration:none; padding:9px 18px; border-radius:8px;">
+                                        Academic Portal
                                     </a>
                                 </div>
                             </div>
