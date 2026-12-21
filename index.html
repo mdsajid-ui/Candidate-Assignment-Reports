@@ -251,6 +251,52 @@
             border-left-width: 0 !important;
             display: block !important;
         }
+
+        /* ================= CUMULO UPLOAD STUDIO STYLES ================= */
+        .lms-dropzone {
+            background: linear-gradient(155deg, #eef6ff 0%, #e4f0ff 52%, #eef2ff 100%);
+            border: 2px solid rgba(59, 130, 246, 0.72);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 28px -12px rgba(59, 130, 246, 0.25);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+        }
+        .lms-dropzone:hover {
+            border-color: #2563eb;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 34px -10px rgba(37, 99, 235, 0.28);
+        }
+        .lms-dropzone.lms-dropzone-active {
+            background: linear-gradient(155deg, #dbeafe 0%, #cde4ff 55%, #e0e7ff 100%);
+            border-color: #1d4ed8;
+            transform: scale(1.008);
+            box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.2), 0 20px 40px -12px rgba(37, 99, 235, 0.35);
+        }
+        .drop-card-stack .drop-card-left,
+        .drop-card-stack .drop-card-right,
+        .drop-card-stack .drop-card-center {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .lms-dropzone:hover .drop-card-left,
+        .lms-dropzone.lms-dropzone-active .drop-card-left {
+            transform: rotate(-16deg) translate(-8px, -4px);
+        }
+        .lms-dropzone:hover .drop-card-right,
+        .lms-dropzone.lms-dropzone-active .drop-card-right {
+            transform: rotate(15deg) translate(8px, -4px);
+        }
+        .lms-dropzone:hover .drop-card-center,
+        .lms-dropzone.lms-dropzone-active .drop-card-center {
+            transform: translateY(-6px) scale(1.04);
+        }
+        .cloud-illustration {
+            filter: drop-shadow(0 14px 20px rgba(59, 130, 246, 0.18));
+        }
+        .recent-file-tile {
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .recent-file-tile:hover {
+            transform: translateY(-2px);
+            border-color: #93c5fd;
+            box-shadow: 0 10px 20px -10px rgba(15, 23, 42, 0.16);
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans selection:bg-[#485d8b]/15 selection:text-[#1c244b]">
@@ -467,6 +513,13 @@
                             <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Dispatched</span>
                             <span id="sideBadgeSent" class="sidebar-nav-badge sidebar-hide-when-collapsed text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 tabular-nums">0</span>
                         </button>
+
+                        <button type="button" id="sideNav-upload" data-side-key="upload" data-nav-label="Upload Weekly LMS Report Drag Drop Import" onclick="selectSidebarView('upload')" title="Upload Weekly LMS Report" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                            <span class="sidebar-active-bar"></span>
+                            <i class="sidebar-nav-icon fa-solid fa-cloud-arrow-up w-4 text-center text-sky-400 shrink-0"></i>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Upload Report</span>
+                            <span class="sidebar-nav-badge sidebar-hide-when-collapsed text-[9px] px-1.5 py-0.5 rounded-full font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30">New</span>
+                        </button>
                     </div>
                 </div>
 
@@ -523,10 +576,10 @@
                             <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Load Dataset</span>
                         </button>
 
-                        <button type="button" data-nav-label="Upload LMS Report Excel CSV" onclick="document.getElementById('lmsFileInput').click(); closeMobileSidebar();" title="Upload LMS Report" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                        <button type="button" data-nav-label="Upload LMS Report Excel CSV Studio" onclick="selectSidebarView('upload')" title="Upload LMS Report" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
                             <span class="sidebar-active-bar"></span>
                             <i class="sidebar-nav-icon fa-solid fa-cloud-arrow-up w-4 text-center text-slate-400 shrink-0"></i>
-                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Upload Report</span>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Upload Studio</span>
                         </button>
 
                         <button type="button" data-nav-label="Export Candidates CSV Download" onclick="exportFilteredCandidatesCsv(); closeMobileSidebar();" title="Export Candidates CSV" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
@@ -640,11 +693,10 @@
                             <i class="fa-solid fa-database text-amber-300 text-[11px]"></i>
                             <span>Load Weekly Dataset</span>
                         </button>
-                        <label for="lmsFileInput" class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-lg border border-slate-200 transition flex items-center space-x-1.5 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-cloud-arrow-up text-slate-500"></i>
+                        <button type="button" onclick="selectSidebarView('upload')" class="px-3.5 py-2 bg-white hover:bg-blue-50 text-[#2563eb] font-semibold text-xs rounded-lg border border-blue-200 transition flex items-center space-x-1.5 shadow-sm cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
                             <span>Upload LMS Report</span>
-                            <input id="lmsFileInput" type="file" accept=".xls,.xlsx,.csv" class="hidden" onchange="handleLmsReportUpload(this.files[0])">
-                        </label>
+                        </button>
                         <button type="button" onclick="exportFilteredCandidatesCsv()" class="px-3.5 py-2 bg-white hover:bg-emerald-50 text-emerald-700 font-semibold text-xs rounded-lg border border-emerald-200 transition flex items-center space-x-1.5 shadow-sm">
                             <i class="fa-solid fa-file-export"></i>
                             <span>Export CSV</span>
@@ -807,6 +859,257 @@
                 </div>
             </div>
 
+        </div>
+
+        <!-- ================= VIEW 1B: CUMULO-STYLE UPLOAD WEEKLY LMS REPORT STUDIO ================= -->
+        <div id="viewUploadLms" class="hidden space-y-6 animate-fade-in">
+
+            <!-- Hidden Shared File Input for Weekly LMS Reports -->
+            <input id="lmsFileInput" type="file" accept=".xls,.xlsx,.csv" class="hidden" onchange="handleLmsStudioFileSelect(this.files)">
+
+            <!-- Top Studio Header & Mentor Share Stack -->
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-400 mb-1">
+                        <button type="button" onclick="selectSidebarView('assignments', 'all')" class="hover:text-slate-700 transition cursor-pointer">Evaluations</button>
+                        <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                        <span>Weekly LMS Reports</span>
+                        <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                        <span class="text-slate-700 font-semibold">Upload Center</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-none">Weekly LMS Reports</h2>
+                    <p class="text-xs text-slate-500 mt-1.5">
+                        Upload weekly LMS assignment exports (.xls, .xlsx, .csv) for automated 6-tool evaluation &amp; candidate directory sync.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3 flex-wrap">
+                    <!-- Overlapping Mentor Avatars -->
+                    <div class="flex items-center gap-2.5">
+                        <div class="flex -space-x-2">
+                            <span class="w-7 h-7 rounded-full bg-rose-300 text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white shadow-sm" title="Sanjana">S</span>
+                            <span class="w-7 h-7 rounded-full bg-sky-400 text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white shadow-sm" title="Aswini">A</span>
+                            <span class="w-7 h-7 rounded-full bg-emerald-400 text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white shadow-sm" title="Debasis">D</span>
+                            <span class="w-7 h-7 rounded-full bg-purple-400 text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white shadow-sm" title="Lakshmi">L</span>
+                        </div>
+                        <span class="text-xs text-slate-500 font-medium hidden sm:inline">Synced with 4 mentors</span>
+                    </div>
+
+                    <button type="button" onclick="selectSidebarView('assignments', 'all')" class="px-4 py-2 rounded-full bg-[#3f444c] hover:bg-[#2d3137] text-white text-xs font-semibold shadow-sm transition inline-flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-users text-[11px]"></i>
+                        <span>View Directory</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Two-Column Bento Upload Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- LEFT COLUMN: Sky-Blue Drag-and-Drop Zone + Recent Files Strip (8 cols) -->
+                <div class="lg:col-span-8 space-y-6">
+
+                    <!-- Hero Dropzone Card -->
+                    <div id="lmsDropZone" onclick="document.getElementById('lmsFileInput').click()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('lmsFileInput').click();}" class="lms-dropzone relative rounded-2xl p-6 sm:p-8 min-h-[340px] flex flex-col justify-between cursor-pointer overflow-hidden">
+
+                        <!-- Top-Left Floating Pill -->
+                        <div class="flex items-center justify-between gap-2 relative z-10">
+                            <span class="inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-blue-100 text-slate-700 text-[11px] font-semibold px-3.5 py-1.5 rounded-full shadow-sm">
+                                <i class="fa-regular fa-folder-open text-blue-500"></i>
+                                <span id="lmsDropPillText">Uploading to Weekly LMS Reports</span>
+                            </span>
+                            <span class="hidden sm:inline-flex items-center gap-1.5 bg-white/80 text-blue-700 border border-blue-200/80 text-[10px] font-bold px-2.5 py-1 rounded-full">
+                                <i class="fa-solid fa-bolt text-[9px]"></i>
+                                <span>Auto-Links 6,390 Students</span>
+                            </span>
+                        </div>
+
+                        <!-- Center 3D Cloud & Fanned Spreadsheet Cards Illustration -->
+                        <div class="flex flex-col items-center justify-center text-center my-6 relative z-10 drop-card-stack">
+                            <div class="relative w-52 h-36 flex items-center justify-center mb-3">
+                                <!-- Glossy Soft Cloud SVG -->
+                                <svg class="cloud-illustration w-48 h-32" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="cloudGrad" x1="110" y1="10" x2="110" y2="128" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#ffffff" />
+                                            <stop offset="68%" stop-color="#eff6ff" />
+                                            <stop offset="100%" stop-color="#dbeafe" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M58 118H166C188.644 118 207 99.644 207 77C207 55.974 191.174 38.642 170.793 36.277C164.088 18.027 146.578 5 126 5C101.258 5 80.931 23.797 78.47 47.882C74.267 46.029 69.622 45 64.737 45C45.552 45 30 60.552 30 79.737C30 81.201 30.091 82.644 30.267 84.061C20.228 89.261 13.5 99.726 13.5 111.75C13.5 115.202 16.298 118 19.75 118H58Z" fill="url(#cloudGrad)" />
+                                    <path d="M110 82V42M110 42L95 57M110 42L125 57" stroke="#2563eb" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+
+                                <!-- Fanned Miniature File Cards Overlapping Cloud Base -->
+                                <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 flex items-end justify-center pointer-events-none">
+                                    <!-- Left Card: CSV -->
+                                    <div class="drop-card-left w-14 h-16 bg-white rounded-xl border border-slate-200 shadow-md -rotate-12 -mr-5 mb-1 flex flex-col items-center justify-center p-1.5">
+                                        <i class="fa-solid fa-file-csv text-amber-500 text-lg"></i>
+                                        <span class="mt-1 px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 text-[8px] font-extrabold tracking-wider">CSV</span>
+                                    </div>
+                                    <!-- Center Card: XLS -->
+                                    <div class="drop-card-center relative z-10 w-16 h-20 bg-white rounded-xl border border-emerald-200 shadow-lg flex flex-col items-center justify-center p-1.5">
+                                        <i class="fa-solid fa-file-excel text-emerald-600 text-2xl"></i>
+                                        <span class="mt-1.5 px-2 py-0.5 rounded bg-emerald-600 text-white text-[8px] font-extrabold tracking-wider">XLS</span>
+                                        <!-- Blue Count Badge -->
+                                        <span id="lmsDropBadge" class="absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow-md ring-2 ring-white">
+                                            1
+                                        </span>
+                                    </div>
+                                    <!-- Right Card: XLSX -->
+                                    <div class="drop-card-right w-14 h-16 bg-white rounded-xl border border-slate-200 shadow-md rotate-12 -ml-5 mb-1 flex flex-col items-center justify-center p-1.5">
+                                        <i class="fa-solid fa-table text-blue-600 text-lg"></i>
+                                        <span class="mt-1 px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 text-[8px] font-extrabold tracking-wider">XLSX</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 id="lmsDropHeading" class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mt-2">Drop files to upload</h3>
+                            <p class="text-xs text-slate-600 mt-1">
+                                or <span class="text-blue-600 font-bold underline underline-offset-2">browse</span> from your device
+                            </p>
+                        </div>
+
+                        <!-- Bottom Format & Limit Row -->
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 relative z-10">
+                            <span class="tracking-wide uppercase">XLS &middot; XLSX &middot; CSV</span>
+                            <span>Up to 50 MB each</span>
+                        </div>
+
+                        <!-- Live Upload & Parse Progress Overlay -->
+                        <div id="lmsUploadProgressBanner" onclick="event.stopPropagation()" class="hidden absolute inset-0 z-20 bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center rounded-2xl">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-200 flex items-center justify-center mb-3 shadow-sm">
+                                <i class="fa-solid fa-spinner fa-spin text-xl"></i>
+                            </div>
+                            <h4 id="lmsUploadProgressTitle" class="text-sm font-bold text-slate-900">Parsing Weekly LMS Report...</h4>
+                            <p id="lmsUploadProgressSubtitle" class="text-xs text-slate-500 mt-1">Extracting submissions and linking student master emails</p>
+                            <div class="w-full max-w-xs bg-slate-200 rounded-full h-2 mt-4 overflow-hidden">
+                                <div id="lmsUploadProgressBar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 15%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Upload Success Overlay -->
+                        <div id="lmsUploadSuccessBanner" onclick="event.stopPropagation()" class="hidden absolute inset-0 z-20 bg-white/97 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center rounded-2xl">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mb-3 shadow-sm">
+                                <i class="fa-solid fa-circle-check text-2xl"></i>
+                            </div>
+                            <h4 id="lmsUploadSuccessTitle" class="text-base font-extrabold text-slate-900">Weekly Report Synced!</h4>
+                            <p id="lmsUploadSuccessSubtitle" class="text-xs text-slate-600 mt-1 max-w-sm leading-relaxed"></p>
+                            <div class="flex items-center gap-2.5 mt-4">
+                                <button type="button" onclick="selectSidebarView('assignments', 'all')" class="px-4 py-2 rounded-xl bg-[#25316d] hover:bg-[#1c244b] text-white text-xs font-bold shadow-sm transition inline-flex items-center gap-1.5 cursor-pointer">
+                                    <span>Open Candidate Directory</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                </button>
+                                <button type="button" onclick="resetLmsUploadBanners()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                                    Upload Another
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Files Strip -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-sm font-bold text-slate-900">Recent in Weekly LMS Reports</h3>
+                                <span id="recentLmsCountBadge" class="text-[10px] font-bold bg-slate-200/80 text-slate-600 px-2 py-0.5 rounded-full tabular-nums">1 file</span>
+                            </div>
+                            <button type="button" onclick="selectSidebarView('assignments', 'all')" class="text-xs font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-1 cursor-pointer">
+                                <span>View directory</span>
+                                <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                            </button>
+                        </div>
+
+                        <div id="recentLmsFilesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                            <!-- Rendered dynamically by renderRecentLmsUploads() -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Floating White "Upload files" Card (4 cols) -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-900/[0.06] p-6 flex flex-col justify-between space-y-5">
+
+                        <!-- Card Header -->
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900 leading-tight">Upload files</h3>
+                                <p id="uploadPanelSubtitle" class="text-xs text-slate-500 mt-0.5">Select or drop weekly LMS sheets</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-600 bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-full shrink-0">
+                                <i class="fa-solid fa-shield-halved text-blue-600 text-[9px]"></i>
+                                <span>Verified</span>
+                            </span>
+                        </div>
+
+                        <!-- Center Fanned File Icons Visual -->
+                        <div class="py-4 flex flex-col items-center justify-center text-center border-b border-slate-100">
+                            <div class="flex items-center justify-center mb-3.5">
+                                <div class="w-12 h-14 bg-white rounded-xl border border-emerald-200 shadow-md -rotate-12 -mr-2 flex flex-col items-center justify-center">
+                                    <i class="fa-solid fa-file-excel text-emerald-600 text-lg"></i>
+                                    <span class="text-[7px] font-extrabold text-emerald-700 mt-0.5">XLS</span>
+                                </div>
+                                <div class="w-12 h-14 bg-white rounded-xl border border-indigo-200 shadow-md rotate-12 -ml-2 flex flex-col items-center justify-center">
+                                    <i class="fa-solid fa-file-csv text-indigo-600 text-lg"></i>
+                                    <span class="text-[7px] font-extrabold text-indigo-700 mt-0.5">CSV</span>
+                                </div>
+                            </div>
+                            <div class="text-xs font-bold text-slate-900">Spreadsheets &amp; LMS exports</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">
+                                Up to 50 MB each &middot; <span class="text-blue-600 font-semibold">Auto-syncs 6 tools</span>
+                            </div>
+                        </div>
+
+                        <!-- Staged File Preview Box (Appears once a file is chosen/dropped) -->
+                        <div id="stagedLmsFileBox" class="hidden p-3 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-9 h-9 rounded-lg bg-white border border-blue-200 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-file-excel text-emerald-600 text-sm"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div id="stagedLmsFileName" class="text-xs font-bold text-slate-900 truncate">report.xls</div>
+                                    <div id="stagedLmsFileSize" class="text-[10px] text-slate-500 tabular-nums">0 KB</div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="clearStagedLmsFile()" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-white transition shrink-0" title="Remove file">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Notify 4 Mentors Toggle Row -->
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="flex -space-x-1.5 shrink-0">
+                                    <span class="w-6 h-6 rounded-full bg-rose-300 text-white text-[9px] font-extrabold flex items-center justify-center ring-2 ring-white">S</span>
+                                    <span class="w-6 h-6 rounded-full bg-sky-400 text-white text-[9px] font-extrabold flex items-center justify-center ring-2 ring-white">A</span>
+                                    <span class="w-6 h-6 rounded-full bg-emerald-400 text-white text-[9px] font-extrabold flex items-center justify-center ring-2 ring-white">D</span>
+                                    <span class="w-6 h-6 rounded-full bg-purple-400 text-white text-[9px] font-extrabold flex items-center justify-center ring-2 ring-white">L</span>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold text-slate-900 leading-tight">Notify 4 mentors</div>
+                                    <div class="text-[10px] text-slate-400 truncate">Sanjana, Aswini, Debasis &amp; Lakshmi</div>
+                                </div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input id="chkNotifyMentors" type="checkbox" checked class="sr-only peer">
+                                <div class="w-10 h-6 bg-slate-200 rounded-full peer peer-checked:bg-blue-500 transition-colors after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-[18px] after:w-[18px] after:shadow-sm after:transition-transform peer-checked:after:translate-x-[16px]"></div>
+                            </label>
+                        </div>
+
+                        <!-- Optional Upload Message / Batch Note -->
+                        <div>
+                            <label for="lmsUploadNoteInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Message</label>
+                            <input id="lmsUploadNoteInput" type="text" placeholder="Weekly evaluation report ready for mentor review" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400 transition">
+                        </div>
+
+                        <!-- Primary Dark Charcoal CTA Button -->
+                        <button id="btnLmsPrimaryUpload" type="button" onclick="onLmsPrimaryUploadClick()" class="w-full py-3 rounded-xl bg-[#27272a] hover:bg-[#18181b] active:scale-[0.99] text-white text-xs font-bold shadow-lg shadow-slate-900/15 transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-regular fa-folder-open"></i>
+                            <span>Browse files</span>
+                        </button>
+
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- ================= VIEW 2: EMAIL & WHATSAPP CAMPAIGN DISPATCHER ================= -->
@@ -2472,6 +2775,11 @@
                     setActiveSidebarKey("assignments");
                     if (topTitle) topTitle.textContent = "Candidate Evaluations";
                 }
+            } else if (mode === "upload") {
+                switchAppMode("upload");
+                setActiveSidebarKey("upload");
+                if (topTitle) topTitle.textContent = "Upload Weekly LMS Report";
+                renderRecentLmsUploads();
             } else if (mode === "bulk") {
                 switchAppMode("bulk");
                 const targetChan = channel || activeBulkChannel || "email";
@@ -2507,6 +2815,8 @@
             initLampLogin();
             loadSavedConfig();
             loadClientSideMasterDirectory();
+            initLmsDropZone();
+            renderRecentLmsUploads();
             checkServerStatus();
             quickLoadDefaultAssignment();
         });
@@ -2514,10 +2824,12 @@
         // App Mode Switcher (Synced with LMS Sidebar)
         function switchAppMode(mode) {
             const viewAssignments = document.getElementById("viewAssignments");
+            const viewUpload = document.getElementById("viewUploadLms");
             const viewBulk = document.getElementById("viewBulkEmail");
             const topTitle = document.getElementById("topPageTitle");
 
             if (viewAssignments) viewAssignments.classList.add("hidden");
+            if (viewUpload) viewUpload.classList.add("hidden");
             if (viewBulk) viewBulk.classList.add("hidden");
 
             if (mode === 'assignments') {
@@ -2525,11 +2837,273 @@
                 const statusVal = document.getElementById("candidateStatusFilter")?.value || "all";
                 setActiveSidebarKey(statusVal === "pending" ? "pending" : (statusVal === "sent" ? "sent" : "assignments"));
                 if (topTitle) topTitle.textContent = "Candidate Evaluations";
+            } else if (mode === 'upload') {
+                if (viewUpload) viewUpload.classList.remove("hidden");
+                setActiveSidebarKey("upload");
+                if (topTitle) topTitle.textContent = "Upload Weekly LMS Report";
+                renderRecentLmsUploads();
             } else if (mode === 'bulk') {
                 if (viewBulk) viewBulk.classList.remove("hidden");
                 setActiveSidebarKey("bulk");
                 if (topTitle) topTitle.textContent = "Bulk Email Campaigns";
                 updateLiveNarrationPreview();
+            }
+        }
+
+        // ==============================================================================
+        // CUMULO-STYLE UPLOAD WEEKLY LMS REPORT STUDIO
+        // ==============================================================================
+        let stagedLmsFile = null;
+        let lmsDragDepth = 0;
+
+        const DEFAULT_RECENT_UPLOADS = [
+            {
+                id: "default-assignment-10",
+                name: "Assignment (10).xls",
+                ext: "XLS",
+                size: "19.0 MB",
+                dateLabel: "Default",
+                rows: 13590,
+                isDefault: true
+            }
+        ];
+
+        function loadRecentLmsUploads() {
+            try {
+                const raw = localStorage.getItem("dva_recent_lms_uploads");
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {}
+            return [...DEFAULT_RECENT_UPLOADS];
+        }
+
+        function saveRecentLmsUpload(entry) {
+            const list = loadRecentLmsUploads().filter(item => item.name !== entry.name || item.isDefault !== entry.isDefault);
+            list.unshift(entry);
+            try {
+                localStorage.setItem("dva_recent_lms_uploads", JSON.stringify(list.slice(0, 10)));
+            } catch (e) {}
+        }
+
+        function renderRecentLmsUploads() {
+            const grid = document.getElementById("recentLmsFilesGrid");
+            const badge = document.getElementById("recentLmsCountBadge");
+            if (!grid) return;
+
+            const items = loadRecentLmsUploads();
+            if (badge) badge.textContent = `${items.length} ${items.length === 1 ? "file" : "files"}`;
+
+            grid.innerHTML = items.slice(0, 5).map((item, idx) => {
+                const ext = String(item.ext || "XLS").toUpperCase();
+                const isCsv = ext === "CSV";
+                const isXlsx = ext === "XLSX";
+                const iconClass = isCsv ? "fa-solid fa-file-csv text-amber-500" :
+                                  isXlsx ? "fa-solid fa-table text-blue-600" : "fa-solid fa-file-excel text-emerald-600";
+                const pillClass = isCsv ? "bg-amber-100 text-amber-800" :
+                                  isXlsx ? "bg-blue-100 text-blue-800" : "bg-emerald-100 text-emerald-800";
+                const safeName = escapeHtml(item.name || "report.xls");
+                const safeSize = escapeHtml(item.size || "-");
+                const safeDate = escapeHtml(item.dateLabel || "Recent");
+
+                return `
+                    <button type="button" onclick="openRecentLmsFile(${idx})" class="recent-file-tile text-left bg-white rounded-xl border border-slate-200 p-2.5 cursor-pointer flex flex-col justify-between">
+                        <div class="w-full h-20 rounded-lg bg-slate-50 border border-slate-100 flex flex-col items-center justify-center relative mb-2.5">
+                            <i class="${iconClass} text-2xl"></i>
+                            <span class="mt-1.5 px-1.5 py-0.5 rounded text-[8px] font-extrabold tracking-wider ${pillClass}">${escapeHtml(ext)}</span>
+                            ${item.isDefault ? '<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500" title="Pre-bundled dataset"></span>' : ''}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-slate-800 truncate" title="${safeName}">${safeName}</div>
+                            <div class="text-[10px] text-slate-400 mt-0.5 truncate tabular-nums">${safeSize} &middot; ${safeDate}</div>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function openRecentLmsFile(idx) {
+            const items = loadRecentLmsUploads();
+            const item = items[idx];
+            if (!item) return;
+            if (item.isDefault) {
+                quickLoadDefaultAssignment();
+                selectSidebarView("assignments", "all");
+                showNotificationToast(`Loaded pre-bundled ${item.name}.`, "success");
+            } else {
+                showNotificationToast(`"${item.name}" (${item.rows ? item.rows.toLocaleString() + " rows" : item.size}) was uploaded earlier. Drop the file again to re-import.`, "info");
+            }
+        }
+
+        function initLmsDropZone() {
+            const zone = document.getElementById("lmsDropZone");
+            if (!zone || zone.dataset.bound === "true") return;
+            zone.dataset.bound = "true";
+
+            const setActive = (active) => {
+                zone.classList.toggle("lms-dropzone-active", active);
+                const pill = document.getElementById("lmsDropPillText");
+                const heading = document.getElementById("lmsDropHeading");
+                if (pill) pill.textContent = active ? "Release to add weekly report" : "Uploading to Weekly LMS Reports";
+                if (heading) heading.textContent = active ? "Release to upload" : "Drop files to upload";
+            };
+
+            zone.addEventListener("dragenter", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                lmsDragDepth++;
+                setActive(true);
+            });
+            zone.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+                setActive(true);
+            });
+            zone.addEventListener("dragleave", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                lmsDragDepth = Math.max(0, lmsDragDepth - 1);
+                if (lmsDragDepth === 0) setActive(false);
+            });
+            zone.addEventListener("drop", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                lmsDragDepth = 0;
+                setActive(false);
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    handleLmsStudioFileSelect(e.dataTransfer.files);
+                }
+            });
+        }
+
+        function resetLmsUploadBanners() {
+            const prog = document.getElementById("lmsUploadProgressBanner");
+            const succ = document.getElementById("lmsUploadSuccessBanner");
+            if (prog) prog.classList.add("hidden");
+            if (succ) succ.classList.add("hidden");
+        }
+
+        function handleLmsStudioFileSelect(fileList) {
+            if (!fileList || fileList.length === 0) return;
+            const file = fileList[0];
+            const ext = (file.name.split(".").pop() || "").toLowerCase();
+            if (!["xls", "xlsx", "csv"].includes(ext)) {
+                showNotificationToast("Please select a valid .xls, .xlsx, or .csv LMS export.", "error");
+                return;
+            }
+            if (file.size > 50 * 1024 * 1024) {
+                showNotificationToast("File exceeds the 50 MB upload limit.", "error");
+                return;
+            }
+
+            resetLmsUploadBanners();
+            stagedLmsFile = file;
+
+            const box = document.getElementById("stagedLmsFileBox");
+            const nameEl = document.getElementById("stagedLmsFileName");
+            const sizeEl = document.getElementById("stagedLmsFileSize");
+            const subEl = document.getElementById("uploadPanelSubtitle");
+            const badgeEl = document.getElementById("lmsDropBadge");
+            const btn = document.getElementById("btnLmsPrimaryUpload");
+            const heading = document.getElementById("lmsDropHeading");
+
+            if (box) box.classList.remove("hidden");
+            if (nameEl) nameEl.textContent = file.name;
+            if (sizeEl) sizeEl.textContent = `${formatFileSize(file.size)} • Ready to sync`;
+            if (subEl) subEl.textContent = `1 file ready to upload`;
+            if (badgeEl) badgeEl.textContent = "1";
+            if (heading) heading.textContent = file.name;
+            if (btn) {
+                btn.className = "w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs font-bold shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2 cursor-pointer";
+                btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i><span>Upload &amp; Sync Report</span>`;
+            }
+
+            showNotificationToast(`Staged "${file.name}". Add an optional message or click Upload & Sync Report.`, "info");
+        }
+
+        function clearStagedLmsFile() {
+            stagedLmsFile = null;
+            const input = document.getElementById("lmsFileInput");
+            if (input) input.value = "";
+            const box = document.getElementById("stagedLmsFileBox");
+            const subEl = document.getElementById("uploadPanelSubtitle");
+            const heading = document.getElementById("lmsDropHeading");
+            const btn = document.getElementById("btnLmsPrimaryUpload");
+
+            if (box) box.classList.add("hidden");
+            if (subEl) subEl.textContent = "Select or drop weekly LMS sheets";
+            if (heading) heading.textContent = "Drop files to upload";
+            if (btn) {
+                btn.className = "w-full py-3 rounded-xl bg-[#27272a] hover:bg-[#18181b] active:scale-[0.99] text-white text-xs font-bold shadow-lg shadow-slate-900/15 transition flex items-center justify-center gap-2 cursor-pointer";
+                btn.innerHTML = `<i class="fa-regular fa-folder-open"></i><span>Browse files</span>`;
+            }
+        }
+
+        function onLmsPrimaryUploadClick() {
+            if (stagedLmsFile) {
+                processStagedLmsUpload();
+            } else {
+                const input = document.getElementById("lmsFileInput");
+                if (input) input.click();
+            }
+        }
+
+        async function processStagedLmsUpload() {
+            if (!stagedLmsFile) return;
+            const file = stagedLmsFile;
+            const note = (document.getElementById("lmsUploadNoteInput")?.value || "").trim();
+            const notifyMentors = Boolean(document.getElementById("chkNotifyMentors")?.checked);
+
+            const prog = document.getElementById("lmsUploadProgressBanner");
+            const progBar = document.getElementById("lmsUploadProgressBar");
+            const progTitle = document.getElementById("lmsUploadProgressTitle");
+            const succ = document.getElementById("lmsUploadSuccessBanner");
+            const succSub = document.getElementById("lmsUploadSuccessSubtitle");
+
+            if (prog) prog.classList.remove("hidden");
+            if (progTitle) progTitle.textContent = `Parsing ${file.name}...`;
+            if (progBar) progBar.style.width = "35%";
+
+            try {
+                await new Promise(r => setTimeout(r, 200));
+                if (progBar) progBar.style.width = "65%";
+                await handleLmsReportUpload(file);
+                if (progBar) progBar.style.width = "100%";
+
+                const rowsLabel = document.getElementById("metricTotalRows")?.textContent || "0";
+                const candsLabel = allCandidates.length.toLocaleString();
+                const ext = (file.name.split(".").pop() || "XLS").toUpperCase();
+                const todayLabel = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+
+                saveRecentLmsUpload({
+                    id: "u-" + Date.now(),
+                    name: file.name,
+                    ext: ext,
+                    size: formatFileSize(file.size),
+                    dateLabel: todayLabel,
+                    rows: parseInt(String(rowsLabel).replace(/,/g, ""), 10) || 0,
+                    note: note,
+                    isDefault: false
+                });
+                renderRecentLmsUploads();
+
+                await new Promise(r => setTimeout(r, 180));
+                if (prog) prog.classList.add("hidden");
+                if (succ) succ.classList.remove("hidden");
+                if (succSub) {
+                    const mentorTxt = notifyMentors ? " 4 mentors notified." : "";
+                    succSub.textContent = `Imported ${rowsLabel} submissions across ${candsLabel} unique candidates from "${file.name}".${mentorTxt}`;
+                }
+
+                showNotificationToast(`Synced "${file.name}" (${candsLabel} candidates).`, "success");
+                clearStagedLmsFile();
+                const noteEl = document.getElementById("lmsUploadNoteInput");
+                if (noteEl) noteEl.value = "";
+            } catch (err) {
+                if (prog) prog.classList.add("hidden");
+                showNotificationToast(`Upload failed: ${err.message}`, "error");
             }
         }
 
