@@ -177,6 +177,80 @@
             50% { transform: translate(-18px, -42px) scale(1.05); opacity: 0.26; }
             100% { transform: translate(14px, -84px) scale(0.85); opacity: 0.06; }
         }
+
+        /* ================= DV ANALYTICS LMS SIDEBAR STYLES ================= */
+        .mac-traffic-lights {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .mac-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 9999px;
+            transition: transform 0.15s ease, filter 0.15s ease;
+            border: 0.5px solid rgba(0, 0, 0, 0.25);
+        }
+        .mac-dot:hover { transform: scale(1.12); filter: brightness(1.08); }
+        .mac-dot-red { background: #ff5f56; }
+        .mac-dot-yellow { background: #ffbd2e; }
+        .mac-dot-green { background: #27c93f; }
+
+        .lms-sidebar-scroll::-webkit-scrollbar { width: 5px; }
+        .lms-sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+        .lms-sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 9999px; }
+        .lms-sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); }
+
+        .sidebar-nav-item {
+            position: relative;
+            transition: all 0.18s ease;
+        }
+        .sidebar-nav-active {
+            background: linear-gradient(90deg, #ffffff 0%, #ffffff 65%, #f1f5f9 100%) !important;
+            color: #0f172a !important;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+        .sidebar-nav-active .sidebar-nav-icon { color: #0f172a !important; }
+        .sidebar-nav-active .sidebar-nav-badge {
+            background: #e2e8f0 !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        .sidebar-active-bar {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 22px;
+            border-radius: 0 9999px 9999px 0;
+            background: linear-gradient(180deg, #fb923c 0%, #f97316 55%, #f59e0b 100%);
+            box-shadow: 0 0 10px rgba(249, 115, 22, 0.7);
+            opacity: 0;
+            transition: opacity 0.18s ease;
+        }
+        .sidebar-nav-active .sidebar-active-bar { opacity: 1; }
+
+        /* Collapsed Desktop State */
+        #lmsSidebar.sidebar-collapsed .sidebar-hide-when-collapsed {
+            display: none !important;
+        }
+        #lmsSidebar.sidebar-collapsed .sidebar-center-when-collapsed {
+            justify-content: center !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        #lmsSidebar.sidebar-collapsed .sidebar-traffic-col {
+            flex-direction: column;
+            gap: 4px;
+        }
+        #lmsSidebar.sidebar-collapsed .sidebar-group-body {
+            margin-left: 0 !important;
+            padding-left: 0 !important;
+            border-left-width: 0 !important;
+            display: block !important;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans selection:bg-[#485d8b]/15 selection:text-[#1c244b]">
@@ -302,70 +376,239 @@
         </div>
     </div>
 
-    <!-- ================= TOP INSTITUTIONAL HEADER ================= -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <!-- Left: DV Analytics Official Logo & Title -->
-            <div class="flex items-center space-x-3.5 min-w-0">
-                <a href="index.html" class="flex items-center shrink-0">
-                    <img src="dv_logo.png" alt="DV Analytics" class="h-8 sm:h-9 w-auto object-contain" onerror="this.src='static/dv_logo.png'">
-                </a>
-                <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
-                <div class="min-w-0">
-                    <h1 class="font-bold text-sm sm:text-base text-slate-900 tracking-tight leading-none truncate">Mentors Control Panel</h1>
-                    <p class="text-[11px] text-slate-500 mt-1 hidden sm:block truncate">Academic Evaluation &amp; Campaign Suite</p>
+    <!-- ================= DV ANALYTICS LMS APP SHELL ================= -->
+    <div id="lmsAppShell" class="flex min-h-screen w-full relative">
+
+        <!-- Mobile Drawer Backdrop -->
+        <div id="mobileSidebarBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+        <!-- ================= LEFT: DARK NAVY LMS SIDEBAR ================= -->
+        <aside id="lmsSidebar" class="fixed lg:sticky top-0 left-0 h-screen w-72 shrink-0 bg-gradient-to-b from-[#081220] via-[#0d1d36] to-[#060c17] text-slate-200 border-r border-slate-800/80 z-40 flex flex-col transition-all duration-300 ease-in-out select-none shadow-2xl -translate-x-full lg:translate-x-0">
+
+            <!-- Sidebar Top Brand Bar with macOS Traffic Lights -->
+            <div class="h-16 px-4 flex items-center justify-between border-b border-slate-800/80 bg-[#081220]/80 backdrop-blur-xl shrink-0 sidebar-center-when-collapsed">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="mac-traffic-lights sidebar-traffic-col shrink-0" title="Sidebar Controls">
+                        <button type="button" onclick="setLmsSidebarCollapsed(true)" class="mac-dot mac-dot-red cursor-pointer" title="Collapse Sidebar" aria-label="Collapse Sidebar"></button>
+                        <button type="button" onclick="setLmsSidebarCollapsed(true)" class="mac-dot mac-dot-yellow cursor-pointer" title="Minimize Sidebar" aria-label="Minimize Sidebar"></button>
+                        <button type="button" onclick="setLmsSidebarCollapsed(false)" class="mac-dot mac-dot-green cursor-pointer" title="Expand Sidebar" aria-label="Expand Sidebar"></button>
+                    </div>
+                    <a href="index.html" class="sidebar-hide-when-collapsed bg-white px-2.5 py-1 rounded-lg shadow-sm inline-flex items-center shrink-0">
+                        <img src="dv_logo.png" alt="DV Analytics" class="h-6 w-auto object-contain" onerror="this.src='static/dv_logo.png'">
+                    </a>
+                </div>
+                <button type="button" onclick="closeMobileSidebar()" class="lg:hidden text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Close Sidebar">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Spotlight Search & Frosted Mentor Profile Card -->
+            <div class="p-3 border-b border-white/10 bg-white/[0.02] space-y-2.5 shrink-0">
+                <div class="relative sidebar-hide-when-collapsed">
+                    <i class="fa-solid fa-magnifying-glass text-[11px] text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        id="sidebarSearchInput"
+                        type="text"
+                        oninput="filterSidebarItems(this.value)"
+                        placeholder="Search tools... (Ctrl+K)"
+                        class="w-full text-xs pl-8 pr-7 py-2 rounded-xl bg-[#040914]/80 text-white placeholder-slate-400 border border-white/10 focus:outline-none focus:ring-1 focus:ring-orange-500/60 focus:border-orange-500/60 transition shadow-inner"
+                    >
+                    <button type="button" id="sidebarSearchClear" onclick="filterSidebarItems(''); document.getElementById('sidebarSearchInput').value='';" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs" aria-label="Clear search">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="rounded-xl bg-gradient-to-b from-[#132238]/75 to-[#0a1424]/85 border border-white/10 p-2.5 flex items-center gap-3 shadow-inner sidebar-center-when-collapsed">
+                    <div class="relative shrink-0">
+                        <div id="sidebarUserAvatar" class="w-9 h-9 rounded-full bg-[#25316d] border-2 border-orange-500/60 text-white text-xs font-extrabold flex items-center justify-center shadow-sm">SA</div>
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#0a1424]"></span>
+                    </div>
+                    <div class="sidebar-hide-when-collapsed overflow-hidden min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[9px] uppercase font-bold tracking-widest text-orange-400 truncate">Mentor Portal</span>
+                            <span class="text-[9px] font-mono text-emerald-400 font-bold bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/25 shrink-0">LIVE</span>
+                        </div>
+                        <div id="sidebarUserName" class="font-bold text-xs text-white truncate mt-0.5">Sanjana</div>
+                        <div id="sidebarUserEmail" class="text-[10px] text-slate-400 font-mono truncate">sanjana@dvdataanalytics.com</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Right: Status, SMTP Config, Profile & Sign Out -->
-            <div class="flex items-center space-x-2.5 shrink-0">
-                <span id="backendStatusPill" class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-                    <span id="backendStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400 mr-1.5"></span>
-                    <span id="backendStatusLabel">Initializing...</span>
-                </span>
+            <!-- Scrollable LMS Navigation Groups -->
+            <nav id="lmsSidebarNav" class="flex-1 overflow-y-auto min-h-0 px-2.5 py-3 space-y-3 lms-sidebar-scroll">
 
-                <button type="button" onclick="openSmtpSettingsModal()" class="inline-flex items-center text-xs font-semibold text-slate-700 hover:text-[#25316d] hover:border-[#485d8b]/50 bg-white hover:bg-slate-50 px-3 py-1.5 rounded-lg transition border border-slate-200 shadow-sm">
-                    <i class="fa-solid fa-sliders mr-1.5 text-slate-400"></i>
-                    <span class="hidden sm:inline">SMTP Config</span>
-                </button>
+                <!-- Group 1: Evaluation Workspace -->
+                <div class="sidebar-group" data-group-id="evaluations">
+                    <button type="button" onclick="toggleSidebarGroup('evaluations')" class="sidebar-hide-when-collapsed w-full flex items-center justify-between px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-200 transition rounded-lg">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-gauge-high text-orange-400/90 text-[10px]"></i>
+                            <span>Evaluation Workspace</span>
+                        </span>
+                        <i id="sideChevron-evaluations" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"></i>
+                    </button>
+                    <div id="sideGroup-evaluations" class="sidebar-group-body mt-1 space-y-1">
+                        <button type="button" id="sideNav-assignments" data-side-key="assignments" data-nav-label="Candidate Evaluations All LMS" onclick="selectSidebarView('assignments', 'all')" title="Candidate Evaluations" class="sidebar-nav-item sidebar-nav-active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                            <span class="sidebar-active-bar"></span>
+                            <i class="sidebar-nav-icon fa-solid fa-clipboard-check w-4 text-center text-slate-400 shrink-0"></i>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Evaluations</span>
+                            <span id="sideBadgeTotal" class="sidebar-nav-badge sidebar-hide-when-collapsed text-[10px] px-2 py-0.5 rounded-full font-bold bg-white/10 text-slate-200 border border-white/10 tabular-nums">0</span>
+                        </button>
 
-                <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+                        <button type="button" id="sideNav-pending" data-side-key="pending" data-nav-label="Pending Dispatch Reports Queue" onclick="selectSidebarView('assignments', 'pending')" title="Pending Dispatch" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                            <span class="sidebar-active-bar"></span>
+                            <i class="sidebar-nav-icon fa-regular fa-clock w-4 text-center text-slate-400 shrink-0"></i>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Pending Dispatch</span>
+                            <span id="sideBadgePending" class="sidebar-nav-badge sidebar-hide-when-collapsed text-[10px] px-2 py-0.5 rounded-full font-bold bg-orange-500/15 text-orange-400 border border-orange-500/30 tabular-nums">0</span>
+                        </button>
 
-                <div class="flex items-center space-x-2.5">
-                    <div id="headerUserAvatar" class="w-8 h-8 rounded-full bg-[#25316d] text-white text-xs font-bold flex items-center justify-center shadow-sm shrink-0">SA</div>
-                    <div class="text-left hidden md:block">
-                        <div id="headerUserName" class="text-xs font-bold text-slate-900 leading-tight">Sanjana</div>
-                        <div id="headerUserEmail" class="text-[10px] text-slate-500 font-mono leading-tight">sanjana@dvdataanalytics.com</div>
+                        <button type="button" id="sideNav-sent" data-side-key="sent" data-nav-label="Dispatched Reports Sent History" onclick="selectSidebarView('assignments', 'sent')" title="Dispatched Reports" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                            <span class="sidebar-active-bar"></span>
+                            <i class="sidebar-nav-icon fa-solid fa-circle-check w-4 text-center text-slate-400 shrink-0"></i>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Dispatched</span>
+                            <span id="sideBadgeSent" class="sidebar-nav-badge sidebar-hide-when-collapsed text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 tabular-nums">0</span>
+                        </button>
                     </div>
                 </div>
 
-                <button type="button" onclick="logoutToLampLogin()" class="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-rose-700 bg-slate-50 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition border border-slate-200 hover:border-rose-200 shadow-sm" title="Sign out of Mentors Control Panel">
-                    <i class="fa-solid fa-arrow-right-from-bracket sm:mr-1.5 text-[11px]"></i>
-                    <span class="hidden sm:inline">Sign Out</span>
-                </button>
-            </div>
-        </div>
+                <!-- Group 2: Campaigns & Templates -->
+                <div class="sidebar-group" data-group-id="campaigns">
+                    <button type="button" onclick="toggleSidebarGroup('campaigns')" class="sidebar-hide-when-collapsed w-full flex items-center justify-between px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-200 transition rounded-lg">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-bullhorn text-orange-400/90 text-[10px]"></i>
+                            <span>Campaigns &amp; Templates</span>
+                        </span>
+                        <i id="sideChevron-campaigns" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"></i>
+                    </button>
+                    <div id="sideGroup-campaigns" class="sidebar-group-body mt-1 space-y-1">
+                        <button type="button" id="sideNav-bulk" data-side-key="bulk" data-nav-label="Bulk Email Campaigns Broadcast Dispatcher" onclick="selectSidebarView('bulk')" title="Bulk Email Campaigns" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                            <span class="sidebar-active-bar"></span>
+                            <i class="sidebar-nav-icon fa-solid fa-paper-plane w-4 text-center text-slate-400 shrink-0"></i>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Bulk Email</span>
+                        </button>
 
-        <!-- Sub-Navigation Bar -->
-        <div class="bg-slate-50/70 border-t border-slate-100">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center space-x-1 overflow-x-auto custom-scrollbar">
-                <button id="navBtnAssignments" type="button" onclick="switchAppMode('assignments')" class="px-4 py-2.5 text-xs font-bold transition flex items-center space-x-2 border-b-2 border-[#25316d] text-[#25316d] bg-white whitespace-nowrap">
-                    <i class="fa-solid fa-clipboard-check"></i>
-                    <span>Candidate Evaluations</span>
-                    <span class="bg-[#edf1f7] text-[#25316d] border border-[#cbd5e1] text-[10px] px-1.5 py-0.5 rounded-full font-extrabold">LMS</span>
-                </button>
-                <button id="navBtnBulk" type="button" onclick="switchAppMode('bulk')" class="px-4 py-2.5 text-xs font-semibold text-slate-500 hover:text-slate-900 border-b-2 border-transparent hover:bg-white/70 transition flex items-center space-x-2 whitespace-nowrap">
-                    <i class="fa-solid fa-paper-plane text-slate-400"></i>
-                    <span>Bulk Email Campaigns</span>
-                </button>
-                <a href="sample_candidate_report.html" target="_blank" class="px-4 py-2.5 text-xs font-semibold text-slate-500 hover:text-slate-900 border-b-2 border-transparent hover:bg-white/70 transition flex items-center space-x-2 whitespace-nowrap">
-                    <i class="fa-regular fa-file-lines text-slate-400"></i>
-                    <span>Transcript Template</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-400"></i>
-                </a>
+                        <button type="button" data-nav-label="Bulk Feedback Dispatch Remarks" onclick="openBulkFeedbackModal(); closeMobileSidebar();" title="Bulk Feedback Dispatch" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                            <span class="sidebar-active-bar"></span>
+                            <i class="sidebar-nav-icon fa-solid fa-comments w-4 text-center text-slate-400 shrink-0"></i>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Bulk Feedback</span>
+                        </button>
+
+                        <a href="sample_candidate_report.html" target="_blank" data-nav-label="Transcript Template Report Card Sample" title="Transcript Template" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                            <span class="sidebar-active-bar"></span>
+                            <i class="sidebar-nav-icon fa-regular fa-file-lines w-4 text-center text-slate-400 shrink-0"></i>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Transcript Template</span>
+                            <i class="sidebar-hide-when-collapsed fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-500"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Group 3: Data & System -->
+                <div class="sidebar-group" data-group-id="system">
+                    <button type="button" onclick="toggleSidebarGroup('system')" class="sidebar-hide-when-collapsed w-full flex items-center justify-between px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-200 transition rounded-lg">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-database text-orange-400/90 text-[10px]"></i>
+                            <span>Data &amp; System</span>
+                        </span>
+                        <i id="sideChevron-system" class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"></i>
+                    </button>
+                    <div id="sideGroup-system" class="sidebar-group-body mt-1 space-y-1">
+                        <button type="button" data-nav-label="Load Weekly Dataset Assignment XLS" onclick="quickLoadDefaultAssignment(); closeMobileSidebar();" title="Load Weekly Dataset" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                            <span class="sidebar-active-bar"></span>
+                            <i class="sidebar-nav-icon fa-solid fa-database w-4 text-center text-slate-400 shrink-0"></i>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Load Dataset</span>
+                        </button>
+
+                        <button type="button" data-nav-label="Upload LMS Report Excel CSV" onclick="document.getElementById('lmsFileInput').click(); closeMobileSidebar();" title="Upload LMS Report" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                            <span class="sidebar-active-bar"></span>
+                            <i class="sidebar-nav-icon fa-solid fa-cloud-arrow-up w-4 text-center text-slate-400 shrink-0"></i>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Upload Report</span>
+                        </button>
+
+                        <button type="button" data-nav-label="Export Candidates CSV Download" onclick="exportFilteredCandidatesCsv(); closeMobileSidebar();" title="Export Candidates CSV" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                            <span class="sidebar-active-bar"></span>
+                            <i class="sidebar-nav-icon fa-solid fa-file-export w-4 text-center text-slate-400 shrink-0"></i>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">Export CSV</span>
+                        </button>
+
+                        <button type="button" data-nav-label="SMTP Configuration Email Settings" onclick="openSmtpSettingsModal(); closeMobileSidebar();" title="SMTP Configuration" class="sidebar-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium tracking-wide text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer sidebar-center-when-collapsed">
+                            <span class="sidebar-active-bar"></span>
+                            <i class="sidebar-nav-icon fa-solid fa-sliders w-4 text-center text-slate-400 shrink-0"></i>
+                            <span class="sidebar-hide-when-collapsed flex-1 text-left uppercase truncate">SMTP Config</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- No Search Match Message -->
+                <div id="sidebarNoMatch" class="hidden px-3 py-6 text-center text-[11px] text-slate-500">
+                    No matching tools found.
+                </div>
+            </nav>
+
+            <!-- Bottom Sticky Sidebar Footer -->
+            <div class="p-3 border-t border-slate-800/80 bg-slate-950/85 shrink-0">
+                <div class="flex items-center justify-between gap-2 sidebar-center-when-collapsed">
+                    <div class="sidebar-hide-when-collapsed flex items-center gap-2 min-w-0">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                        <span class="text-[11px] text-slate-400 truncate font-medium">DV Portal 2.0 Live</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="logoutToLampLogin()" class="p-1.5 rounded-lg hover:bg-rose-500/15 text-slate-400 hover:text-rose-300 transition" title="Sign Out">
+                            <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i>
+                        </button>
+                        <button type="button" onclick="toggleLmsSidebar()" class="hidden lg:inline-flex p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition" title="Collapse / Expand Sidebar">
+                            <i id="sidebarCollapseIcon" class="fa-solid fa-angles-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
-        </div>
-    </header>
+        </aside>
+
+        <!-- ================= RIGHT: MAIN CONTENT COLUMN ================= -->
+        <div class="flex-1 flex flex-col min-w-0 bg-slate-50">
+
+            <!-- Slim Sticky Top Utility Bar -->
+            <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-20 shadow-sm h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+                <!-- Left: Mobile Drawer Toggle + Breadcrumb -->
+                <div class="flex items-center space-x-3 min-w-0">
+                    <button type="button" onclick="openMobileSidebar()" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-sm" aria-label="Open menu">
+                        <i class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                    <button type="button" onclick="toggleLmsSidebar()" class="hidden lg:inline-flex p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-[#25316d] transition shadow-sm" title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars-staggered text-xs"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-none">DV Analytics LMS</div>
+                        <h1 id="topPageTitle" class="font-bold text-sm sm:text-base text-slate-900 tracking-tight leading-tight truncate mt-0.5">Candidate Evaluations</h1>
+                    </div>
+                </div>
+
+                <!-- Right: Status, SMTP Config, Profile & Sign Out -->
+                <div class="flex items-center space-x-2.5 shrink-0">
+                    <span id="backendStatusPill" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                        <span id="backendStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400 mr-1.5"></span>
+                        <span id="backendStatusLabel">Initializing...</span>
+                    </span>
+
+                    <button type="button" onclick="openSmtpSettingsModal()" class="inline-flex items-center text-xs font-semibold text-slate-700 hover:text-[#25316d] hover:border-[#485d8b]/50 bg-white hover:bg-slate-50 px-3 py-1.5 rounded-lg transition border border-slate-200 shadow-sm">
+                        <i class="fa-solid fa-sliders sm:mr-1.5 text-slate-400"></i>
+                        <span class="hidden sm:inline">SMTP Config</span>
+                    </button>
+
+                    <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+
+                    <div class="flex items-center space-x-2">
+                        <div id="headerUserAvatar" class="w-8 h-8 rounded-full bg-[#25316d] text-white text-xs font-bold flex items-center justify-center shadow-sm shrink-0">SA</div>
+                        <div class="text-left hidden xl:block">
+                            <div id="headerUserName" class="text-xs font-bold text-slate-900 leading-tight">Sanjana</div>
+                            <div id="headerUserEmail" class="text-[10px] text-slate-500 font-mono leading-tight">sanjana@dvdataanalytics.com</div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="logoutToLampLogin()" class="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-rose-700 bg-slate-50 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition border border-slate-200 hover:border-rose-200 shadow-sm" title="Sign out of Mentors Control Panel">
+                        <i class="fa-solid fa-arrow-right-from-bracket sm:mr-1.5 text-[11px]"></i>
+                        <span class="hidden sm:inline">Sign Out</span>
+                    </button>
+                </div>
+            </header>
 
 <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
@@ -862,6 +1105,8 @@
             </div>
         </div>
     </footer>
+        </div> <!-- /Main Content Column -->
+    </div> <!-- /#lmsAppShell -->
 
     <!-- ================= FLOATING MANAGEMENT BULK ACTION BAR ================= -->
     <div id="bulkActionBar" class="hidden fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-[#1c244b] text-white px-5 py-3 rounded-2xl shadow-2xl z-40 border border-slate-700 flex items-center space-x-4">
@@ -1307,12 +1552,19 @@
         function setHeaderUserProfile(name, email) {
             const displayName = name || "Sanjana";
             const displayEmail = email || "sanjana@dvdataanalytics.com";
+            const initials = getUserInitials(displayName);
             const headerName = document.getElementById("headerUserName");
             const headerEmail = document.getElementById("headerUserEmail");
             const headerAvatar = document.getElementById("headerUserAvatar");
+            const sideName = document.getElementById("sidebarUserName");
+            const sideEmail = document.getElementById("sidebarUserEmail");
+            const sideAvatar = document.getElementById("sidebarUserAvatar");
             if (headerName) headerName.textContent = displayName;
             if (headerEmail) headerEmail.textContent = displayEmail;
-            if (headerAvatar) headerAvatar.textContent = getUserInitials(displayName);
+            if (headerAvatar) headerAvatar.textContent = initials;
+            if (sideName) sideName.textContent = displayName;
+            if (sideEmail) sideEmail.textContent = displayEmail;
+            if (sideAvatar) sideAvatar.textContent = initials;
         }
 
         function initLampLogin() {
@@ -1889,7 +2141,134 @@
         }
 
 
+        // ==============================================================================
+        // DV ANALYTICS LMS SIDEBAR CONTROLLERS
+        // ==============================================================================
+        function setLmsSidebarCollapsed(collapsed) {
+            const sidebar = document.getElementById("lmsSidebar");
+            const icon = document.getElementById("sidebarCollapseIcon");
+            if (!sidebar) return;
+            if (collapsed) {
+                sidebar.classList.add("sidebar-collapsed", "w-20");
+                sidebar.classList.remove("w-72");
+                if (icon) icon.className = "fa-solid fa-angles-right text-xs";
+            } else {
+                sidebar.classList.remove("sidebar-collapsed", "w-20");
+                sidebar.classList.add("w-72");
+                if (icon) icon.className = "fa-solid fa-angles-left text-xs";
+            }
+            try {
+                localStorage.setItem("dva_sidebar_collapsed", collapsed ? "true" : "false");
+            } catch (e) {}
+        }
+
+        function toggleLmsSidebar() {
+            const sidebar = document.getElementById("lmsSidebar");
+            if (!sidebar) return;
+            setLmsSidebarCollapsed(!sidebar.classList.contains("sidebar-collapsed"));
+        }
+
+        function openMobileSidebar() {
+            const sidebar = document.getElementById("lmsSidebar");
+            const backdrop = document.getElementById("mobileSidebarBackdrop");
+            if (sidebar) sidebar.classList.remove("-translate-x-full");
+            if (backdrop) backdrop.classList.remove("hidden");
+        }
+
+        function closeMobileSidebar() {
+            const sidebar = document.getElementById("lmsSidebar");
+            const backdrop = document.getElementById("mobileSidebarBackdrop");
+            if (sidebar) sidebar.classList.add("-translate-x-full");
+            if (backdrop) backdrop.classList.add("hidden");
+        }
+
+        function toggleSidebarGroup(groupId) {
+            const body = document.getElementById(`sideGroup-${groupId}`);
+            const chevron = document.getElementById(`sideChevron-${groupId}`);
+            if (!body) return;
+            const willHide = !body.classList.contains("hidden");
+            body.classList.toggle("hidden", willHide);
+            if (chevron) chevron.style.transform = willHide ? "rotate(-90deg)" : "rotate(0deg)";
+        }
+
+        function filterSidebarItems(query) {
+            const q = String(query || "").trim().toLowerCase();
+            const clearBtn = document.getElementById("sidebarSearchClear");
+            if (clearBtn) clearBtn.classList.toggle("hidden", q.length === 0);
+
+            let totalVisible = 0;
+            document.querySelectorAll("#lmsSidebarNav .sidebar-group").forEach(group => {
+                const items = group.querySelectorAll("[data-nav-label]");
+                let groupVisible = 0;
+                items.forEach(item => {
+                    const label = (item.getAttribute("data-nav-label") || item.textContent || "").toLowerCase();
+                    const match = !q || label.includes(q);
+                    item.classList.toggle("hidden", !match);
+                    if (match) {
+                        groupVisible++;
+                        totalVisible++;
+                    }
+                });
+                const body = group.querySelector(".sidebar-group-body");
+                if (q && groupVisible > 0 && body) body.classList.remove("hidden");
+                group.classList.toggle("hidden", groupVisible === 0);
+            });
+
+            const noMatch = document.getElementById("sidebarNoMatch");
+            if (noMatch) noMatch.classList.toggle("hidden", totalVisible > 0);
+        }
+
+        function setActiveSidebarKey(key) {
+            document.querySelectorAll("#lmsSidebarNav [data-side-key]").forEach(btn => {
+                const isActive = btn.getAttribute("data-side-key") === key;
+                btn.classList.toggle("sidebar-nav-active", isActive);
+            });
+        }
+
+        function selectSidebarView(mode, statusFilter) {
+            const topTitle = document.getElementById("topPageTitle");
+            if (mode === "assignments") {
+                switchAppMode("assignments");
+                if (statusFilter) {
+                    const statusEl = document.getElementById("candidateStatusFilter");
+                    if (statusEl) statusEl.value = statusFilter;
+                    applyCandidateFilters(true);
+                    setActiveSidebarKey(statusFilter === "pending" ? "pending" : (statusFilter === "sent" ? "sent" : "assignments"));
+                    if (topTitle) {
+                        topTitle.textContent = statusFilter === "pending" ? "Pending Evaluation Dispatch" :
+                                               statusFilter === "sent" ? "Dispatched Reports" : "Candidate Evaluations";
+                    }
+                } else {
+                    setActiveSidebarKey("assignments");
+                    if (topTitle) topTitle.textContent = "Candidate Evaluations";
+                }
+            } else if (mode === "bulk") {
+                switchAppMode("bulk");
+                setActiveSidebarKey("bulk");
+                if (topTitle) topTitle.textContent = "Bulk Email Campaigns";
+            }
+            closeMobileSidebar();
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+                const overlay = document.getElementById("lampLoginOverlay");
+                if (overlay && overlay.classList.contains("hidden")) {
+                    e.preventDefault();
+                    setLmsSidebarCollapsed(false);
+                    openMobileSidebar();
+                    const inp = document.getElementById("sidebarSearchInput");
+                    if (inp) inp.focus();
+                }
+            }
+        });
+
         document.addEventListener("DOMContentLoaded", () => {
+            try {
+                if (localStorage.getItem("dva_sidebar_collapsed") === "true") {
+                    setLmsSidebarCollapsed(true);
+                }
+            } catch (e) {}
             initLampLogin();
             loadSavedConfig();
             loadClientSideMasterDirectory();
@@ -1897,28 +2276,24 @@
             quickLoadDefaultAssignment();
         });
 
-        // App Mode Switcher
+        // App Mode Switcher (Synced with LMS Sidebar)
         function switchAppMode(mode) {
-            const btnAssignments = document.getElementById("navBtnAssignments");
-            const btnBulk = document.getElementById("navBtnBulk");
             const viewAssignments = document.getElementById("viewAssignments");
             const viewBulk = document.getElementById("viewBulkEmail");
-
-            const inactiveClass = "px-4 py-2.5 text-xs font-semibold text-slate-500 hover:text-slate-900 border-b-2 border-transparent hover:bg-white/70 transition flex items-center space-x-2 whitespace-nowrap";
-            const activeClass = "px-4 py-2.5 text-xs font-bold transition flex items-center space-x-2 border-b-2 border-[#25316d] text-[#25316d] bg-white whitespace-nowrap";
-
-            if (btnAssignments) btnAssignments.className = inactiveClass;
-            if (btnBulk) btnBulk.className = inactiveClass;
+            const topTitle = document.getElementById("topPageTitle");
 
             if (viewAssignments) viewAssignments.classList.add("hidden");
             if (viewBulk) viewBulk.classList.add("hidden");
 
             if (mode === 'assignments') {
-                if (btnAssignments) btnAssignments.className = activeClass;
                 if (viewAssignments) viewAssignments.classList.remove("hidden");
+                const statusVal = document.getElementById("candidateStatusFilter")?.value || "all";
+                setActiveSidebarKey(statusVal === "pending" ? "pending" : (statusVal === "sent" ? "sent" : "assignments"));
+                if (topTitle) topTitle.textContent = "Candidate Evaluations";
             } else if (mode === 'bulk') {
-                if (btnBulk) btnBulk.className = activeClass;
                 if (viewBulk) viewBulk.classList.remove("hidden");
+                setActiveSidebarKey("bulk");
+                if (topTitle) topTitle.textContent = "Bulk Email Campaigns";
                 updateLiveNarrationPreview();
             }
         }
@@ -2186,6 +2561,11 @@
             if (resetPage) currentPage = 1;
             const totalPages = Math.max(1, Math.ceil(filteredCandidates.length / PAGE_SIZE));
             if (currentPage > totalPages) currentPage = totalPages;
+
+            const viewAssignments = document.getElementById("viewAssignments");
+            if (viewAssignments && !viewAssignments.classList.contains("hidden")) {
+                setActiveSidebarKey(statusVal === 'pending' ? 'pending' : (statusVal === 'sent' ? 'sent' : 'assignments'));
+            }
 
             renderCandidateTable(filteredCandidates);
         }
@@ -2703,6 +3083,13 @@
             if (pctEl) pctEl.textContent = `${pct}%`;
             if (barEl) barEl.style.width = `${pct}%`;
             if (cardRemaining) cardRemaining.textContent = `${pending.toLocaleString()} Candidates`;
+
+            const sideTotal = document.getElementById("sideBadgeTotal");
+            const sidePending = document.getElementById("sideBadgePending");
+            const sideSent = document.getElementById("sideBadgeSent");
+            if (sideTotal) sideTotal.textContent = total.toLocaleString();
+            if (sidePending) sidePending.textContent = pending.toLocaleString();
+            if (sideSent) sideSent.textContent = sent.toLocaleString();
         }
 
         function updateRemainingPendingCount() {
