@@ -63,28 +63,181 @@
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        /* Executive Card Polish */
-        .exec-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 0.875rem;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .exec-kpi {
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-        .exec-kpi:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
+        /* ================= 2026 MODERN BENTO & TACTILE BUTTON DESIGN SYSTEM ================= */
+        .modern-app-canvas {
+            background-color: #f4f6fb;
+            background-image:
+                radial-gradient(ellipse 68% 36% at 15% -6%, rgba(59, 130, 246, 0.08) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 32% at 92% -4%, rgba(239, 83, 35, 0.055) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 28% at 50% 100%, rgba(16, 185, 129, 0.04) 0%, transparent 65%);
         }
 
-        /* Subtle fade-in */
+        .exec-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(226, 232, 240, 0.92);
+            border-radius: 1.125rem;
+            box-shadow:
+                0 1px 2px rgba(15, 23, 42, 0.04),
+                0 12px 32px -16px rgba(15, 23, 42, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .exec-card:hover {
+            border-color: rgba(203, 213, 225, 0.95);
+        }
+        .exec-kpi {
+            border-radius: 1rem !important;
+            box-shadow:
+                0 1px 2px rgba(15, 23, 42, 0.04),
+                0 8px 20px -12px rgba(15, 23, 42, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .exec-kpi:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 26px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        /* Tactile Modern Buttons */
+        .btn-modern {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .btn-modern:hover:not(:disabled) {
+            transform: translateY(-1px);
+            filter: brightness(1.03);
+        }
+        .btn-modern:active:not(:disabled) {
+            transform: translateY(0) scale(0.98);
+        }
+        .btn-modern:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-modern-primary {
+            background: linear-gradient(180deg, #324496 0%, #1d285d 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(28, 36, 75, 0.75) !important;
+            box-shadow: 0 6px 14px -4px rgba(37, 49, 109, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+        }
+        .btn-modern-primary:hover:not(:disabled) {
+            box-shadow: 0 10px 20px -6px rgba(37, 49, 109, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+        }
+        .btn-modern-accent {
+            background: linear-gradient(180deg, #ff6c3f 0%, #df4517 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(194, 65, 12, 0.7) !important;
+            box-shadow: 0 6px 16px -4px rgba(239, 83, 35, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+        }
+        .btn-modern-accent:hover:not(:disabled) {
+            box-shadow: 0 10px 22px -6px rgba(239, 83, 35, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+        }
+        .btn-modern-whatsapp {
+            background: linear-gradient(180deg, #22c55e 0%, #15803d 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(21, 128, 61, 0.72) !important;
+            box-shadow: 0 6px 14px -4px rgba(22, 163, 74, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+        }
+        .btn-modern-whatsapp:hover:not(:disabled) {
+            box-shadow: 0 10px 20px -6px rgba(22, 163, 74, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+        }
+        .btn-modern-blue {
+            background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(29, 78, 216, 0.72) !important;
+            box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+        }
+        .btn-modern-blue:hover:not(:disabled) {
+            box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+        }
+        .btn-modern-dark {
+            background: linear-gradient(180deg, #383c47 0%, #181a20 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(15, 23, 42, 0.85) !important;
+            box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+        }
+        .btn-modern-glass {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+            color: #334155 !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 10px -6px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff !important;
+        }
+        .btn-modern-glass:hover:not(:disabled) {
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+            box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff !important;
+        }
+        .btn-modern-soft-emerald {
+            background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%) !important;
+            color: #15803d !important;
+            border: 1px solid #bbf7d0 !important;
+            box-shadow: 0 2px 6px -2px rgba(22, 163, 74, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+        }
+        .btn-modern-soft-blue {
+            background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%) !important;
+            color: #1d4ed8 !important;
+            border: 1px solid #bfdbfe !important;
+            box-shadow: 0 2px 6px -2px rgba(37, 99, 235, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+        }
+        .btn-modern-soft-rose {
+            background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%) !important;
+            color: #be123c !important;
+            border: 1px solid #fecdd3 !important;
+            box-shadow: 0 2px 6px -2px rgba(225, 29, 72, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+        }
+        .btn-icon-modern {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.7rem;
+            border: 1px solid #e2e8f0;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+            cursor: pointer;
+        }
+        .btn-icon-modern:hover {
+            transform: translateY(-1px);
+            border-color: #cbd5e1;
+            box-shadow: 0 6px 12px -6px rgba(15, 23, 42, 0.16);
+        }
+        .btn-icon-modern:active {
+            transform: scale(0.96);
+        }
+
+        /* Modern Input & Focus Polish */
+        .modern-input {
+            border-radius: 0.75rem !important;
+            border: 1px solid #e2e8f0 !important;
+            background-color: #ffffff;
+            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.03);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .modern-input:focus {
+            outline: none;
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14), inset 0 1px 2px rgba(15, 23, 42, 0.02) !important;
+        }
+
+        /* Subtle fade-in & modal entrance */
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-fade-in { animation: fadeInUp 0.28s ease-out both; }
+        .animate-fade-in { animation: fadeInUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes modalPopIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-card-pop { animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
         /* Executive Login Stage */
         .lamp-scene {
@@ -398,7 +551,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" onclick="event.preventDefault(); performLogin('sanjana');" class="w-full py-2.5 bg-[#ef5323] hover:bg-[#d94719] active:scale-[0.99] text-white font-bold text-xs rounded-lg shadow-lg shadow-[#ef5323]/20 transition-all duration-150 flex items-center justify-center space-x-2 mt-1 cursor-pointer">
+                    <button type="submit" onclick="event.preventDefault(); performLogin('sanjana');" class="btn-modern btn-modern-accent w-full py-3 text-xs rounded-xl mt-1">
                         <span>Sign In to Workspace</span>
                         <i class="fa-solid fa-arrow-right text-[11px]"></i>
                     </button>
@@ -622,48 +775,48 @@
         </aside>
 
         <!-- ================= RIGHT: MAIN CONTENT COLUMN ================= -->
-        <div class="flex-1 flex flex-col min-w-0 bg-slate-50">
+        <div class="flex-1 flex flex-col min-w-0 modern-app-canvas">
 
-            <!-- Slim Sticky Top Utility Bar -->
-            <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-20 shadow-sm h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+            <!-- Slim Sticky Top Glass Bar -->
+            <header class="bg-white/85 backdrop-blur-xl border-b border-slate-200/80 sticky top-0 z-20 shadow-sm h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
                 <!-- Left: Mobile Drawer Toggle + Breadcrumb -->
                 <div class="flex items-center space-x-3 min-w-0">
-                    <button type="button" onclick="openMobileSidebar()" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition shadow-sm" aria-label="Open menu">
+                    <button type="button" onclick="openMobileSidebar()" class="btn-icon-modern lg:hidden w-9 h-9 text-slate-700" aria-label="Open menu">
                         <i class="fa-solid fa-bars text-sm"></i>
                     </button>
-                    <button type="button" onclick="toggleLmsSidebar()" class="hidden lg:inline-flex p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-[#25316d] transition shadow-sm" title="Toggle Sidebar">
+                    <button type="button" onclick="toggleLmsSidebar()" class="btn-icon-modern hidden lg:inline-flex w-9 h-9 text-slate-600 hover:text-[#25316d]" title="Toggle Sidebar">
                         <i class="fa-solid fa-bars-staggered text-xs"></i>
                     </button>
                     <div class="min-w-0">
                         <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 leading-none">DV Analytics LMS</div>
-                        <h1 id="topPageTitle" class="font-bold text-sm sm:text-base text-slate-900 tracking-tight leading-tight truncate mt-0.5">Candidate Evaluations</h1>
+                        <h1 id="topPageTitle" class="font-extrabold text-sm sm:text-base text-slate-900 tracking-tight leading-tight truncate mt-0.5">Candidate Evaluations</h1>
                     </div>
                 </div>
 
                 <!-- Right: Status, SMTP Config, Profile & Sign Out -->
                 <div class="flex items-center space-x-2.5 shrink-0">
-                    <span id="backendStatusPill" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                    <span id="backendStatusPill" class="hidden md:inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 shadow-sm">
                         <span id="backendStatusDot" class="w-1.5 h-1.5 rounded-full bg-slate-400 mr-1.5"></span>
                         <span id="backendStatusLabel">Initializing...</span>
                     </span>
 
-                    <button type="button" onclick="openSmtpSettingsModal()" class="inline-flex items-center text-xs font-semibold text-slate-700 hover:text-[#25316d] hover:border-[#485d8b]/50 bg-white hover:bg-slate-50 px-3 py-1.5 rounded-lg transition border border-slate-200 shadow-sm">
-                        <i class="fa-solid fa-sliders sm:mr-1.5 text-slate-400"></i>
+                    <button type="button" onclick="openSmtpSettingsModal()" class="btn-modern btn-modern-glass text-xs px-3.5 py-2">
+                        <i class="fa-solid fa-sliders text-slate-500"></i>
                         <span class="hidden sm:inline">SMTP Config</span>
                     </button>
 
                     <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
 
                     <div class="flex items-center space-x-2">
-                        <div id="headerUserAvatar" class="w-8 h-8 rounded-full bg-[#25316d] text-white text-xs font-bold flex items-center justify-center shadow-sm shrink-0">SA</div>
+                        <div id="headerUserAvatar" class="w-8 h-8 rounded-full bg-gradient-to-br from-[#324496] to-[#1c244b] text-white text-xs font-bold flex items-center justify-center shadow-md ring-2 ring-white shrink-0">SA</div>
                         <div class="text-left hidden xl:block">
                             <div id="headerUserName" class="text-xs font-bold text-slate-900 leading-tight">Sanjana</div>
                             <div id="headerUserEmail" class="text-[10px] text-slate-500 font-mono leading-tight">sanjana@dvdataanalytics.com</div>
                         </div>
                     </div>
 
-                    <button type="button" onclick="logoutToLampLogin()" class="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-rose-700 bg-slate-50 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition border border-slate-200 hover:border-rose-200 shadow-sm" title="Sign out of Mentors Control Panel">
-                        <i class="fa-solid fa-arrow-right-from-bracket sm:mr-1.5 text-[11px]"></i>
+                    <button type="button" onclick="logoutToLampLogin()" class="btn-modern btn-modern-soft-rose text-xs px-3 py-2" title="Sign out of Mentors Control Panel">
+                        <i class="fa-solid fa-arrow-right-from-bracket text-[11px]"></i>
                         <span class="hidden sm:inline">Sign Out</span>
                     </button>
                 </div>
@@ -678,78 +831,78 @@
             <div class="exec-card p-6">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                     <div>
-                        <h2 class="text-base font-bold text-slate-900 flex items-center">
-                            <span class="w-8 h-8 rounded-lg bg-[#edf1f7] text-[#25316d] inline-flex items-center justify-center mr-2.5 text-sm">
+                        <h2 class="text-lg font-extrabold text-slate-900 flex items-center tracking-tight">
+                            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#324496] to-[#1c244b] text-white inline-flex items-center justify-center mr-3 text-sm shadow-md">
                                 <i class="fa-solid fa-clipboard-check"></i>
                             </span>
                             Weekly Candidate Evaluation Workflow
                         </h2>
-                        <p class="text-xs text-slate-500 mt-1 ml-10.5">
+                        <p class="text-xs text-slate-500 mt-1 ml-12">
                             Manage 6-tool industrial curriculum milestones, review executive transcripts, and dispatch mentor evaluations.
                         </p>
                     </div>
                     <div class="flex items-center flex-wrap gap-2">
-                        <button type="button" onclick="quickLoadDefaultAssignment()" title="Load pre-bundled Assignment (10).xls" class="px-4 py-2 bg-[#25316d] hover:bg-[#1c244b] text-white font-semibold text-xs rounded-lg transition flex items-center space-x-1.5 shadow-sm">
+                        <button type="button" onclick="quickLoadDefaultAssignment()" title="Load pre-bundled Assignment (10).xls" class="btn-modern btn-modern-primary px-4 py-2 text-xs">
                             <i class="fa-solid fa-database text-amber-300 text-[11px]"></i>
                             <span>Load Weekly Dataset</span>
                         </button>
-                        <button type="button" onclick="selectSidebarView('upload')" class="px-3.5 py-2 bg-white hover:bg-blue-50 text-[#2563eb] font-semibold text-xs rounded-lg border border-blue-200 transition flex items-center space-x-1.5 shadow-sm cursor-pointer">
+                        <button type="button" onclick="selectSidebarView('upload')" class="btn-modern btn-modern-blue px-4 py-2 text-xs">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                             <span>Upload LMS Report</span>
                         </button>
-                        <button type="button" onclick="exportFilteredCandidatesCsv()" class="px-3.5 py-2 bg-white hover:bg-emerald-50 text-emerald-700 font-semibold text-xs rounded-lg border border-emerald-200 transition flex items-center space-x-1.5 shadow-sm">
+                        <button type="button" onclick="exportFilteredCandidatesCsv()" class="btn-modern btn-modern-soft-emerald px-3.5 py-2 text-xs">
                             <i class="fa-solid fa-file-export"></i>
                             <span>Export CSV</span>
                         </button>
-                        <button type="button" onclick="resetAllCandidateFilters()" class="px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-600 font-semibold text-xs rounded-lg border border-slate-200 transition flex items-center space-x-1.5">
+                        <button type="button" onclick="resetAllCandidateFilters()" class="btn-modern btn-modern-glass px-3.5 py-2 text-xs">
                             <i class="fa-solid fa-rotate-left text-[11px]"></i>
                             <span>Reset Filters</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- KPI Metrics Ribbon -->
+                <!-- Luminous KPI Bento Ribbon -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-5 border-t border-slate-100">
-                    <div class="exec-kpi bg-slate-50/80 rounded-xl p-4 border border-slate-200/90 flex items-center space-x-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 flex items-center justify-center shadow-sm shrink-0">
+                    <div class="exec-kpi bg-gradient-to-br from-white to-slate-50 p-4 border border-slate-200/90 flex items-center space-x-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 text-white flex items-center justify-center shadow-md shrink-0">
                             <i class="fa-solid fa-layer-group"></i>
                         </div>
                         <div class="min-w-0">
                             <span class="text-[10px] font-bold uppercase text-slate-500 tracking-wider block">Total Submissions</span>
-                            <span id="metricTotalRows" class="text-2xl font-extrabold text-slate-900 tabular-nums leading-tight">0</span>
+                            <span id="metricTotalRows" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums leading-tight">0</span>
                         </div>
                     </div>
-                    <div class="exec-kpi bg-[#edf1f7]/70 rounded-xl p-4 border border-[#cbd5e1]/80 flex items-center space-x-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-white border border-[#cbd5e1] text-[#25316d] flex items-center justify-center shadow-sm shrink-0">
+                    <div class="exec-kpi bg-gradient-to-br from-white to-[#edf1f7] p-4 border border-[#cbd5e1]/90 flex items-center space-x-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#324496] to-[#1c244b] text-white flex items-center justify-center shadow-md shrink-0">
                             <i class="fa-solid fa-user-graduate"></i>
                         </div>
                         <div class="min-w-0">
                             <span class="text-[10px] font-bold uppercase text-[#485d8b] tracking-wider block">Unique Candidates</span>
-                            <span id="metricCandidates" class="text-2xl font-extrabold text-[#1c244b] tabular-nums leading-tight">0</span>
+                            <span id="metricCandidates" class="text-2xl sm:text-3xl font-extrabold text-[#1c244b] tabular-nums leading-tight">0</span>
                         </div>
                     </div>
-                    <div class="exec-kpi bg-emerald-50/70 rounded-xl p-4 border border-emerald-200/80 flex items-center space-x-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-white border border-emerald-200 text-emerald-600 flex items-center justify-center shadow-sm shrink-0">
+                    <div class="exec-kpi bg-gradient-to-br from-white to-emerald-50/90 p-4 border border-emerald-200/90 flex items-center space-x-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center shadow-md shrink-0">
                             <i class="fa-solid fa-paper-plane"></i>
                         </div>
                         <div class="min-w-0 flex-1">
                             <span class="text-[10px] font-bold uppercase text-emerald-700 tracking-wider block">Reports Sent</span>
                             <div class="flex items-baseline justify-between gap-2">
-                                <span id="metricSentCount" class="text-2xl font-extrabold text-emerald-800 tabular-nums leading-tight">0</span>
-                                <span id="metricSentPct" class="text-[10px] font-bold text-emerald-600 tabular-nums">0%</span>
+                                <span id="metricSentCount" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 tabular-nums leading-tight">0</span>
+                                <span id="metricSentPct" class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full tabular-nums">0%</span>
                             </div>
-                            <div class="w-full bg-emerald-100 rounded-full h-1 mt-1.5 overflow-hidden">
-                                <div id="metricSentBar" class="bg-emerald-500 h-1 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            <div class="w-full bg-emerald-100 rounded-full h-1.5 mt-1.5 overflow-hidden">
+                                <div id="metricSentBar" class="bg-gradient-to-r from-emerald-500 to-emerald-600 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
                             </div>
                         </div>
                     </div>
-                    <div class="exec-kpi bg-amber-50/70 rounded-xl p-4 border border-amber-200/80 flex items-center space-x-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-white border border-amber-200 text-amber-600 flex items-center justify-center shadow-sm shrink-0">
+                    <div class="exec-kpi bg-gradient-to-br from-white to-amber-50/90 p-4 border border-amber-200/90 flex items-center space-x-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-md shrink-0">
                             <i class="fa-regular fa-clock"></i>
                         </div>
                         <div class="min-w-0">
                             <span class="text-[10px] font-bold uppercase text-amber-700 tracking-wider block">Pending Dispatch</span>
-                            <span id="metricPendingCount" class="text-2xl font-extrabold text-amber-800 tabular-nums leading-tight">0</span>
+                            <span id="metricPendingCount" class="text-2xl sm:text-3xl font-extrabold text-amber-800 tabular-nums leading-tight">0</span>
                         </div>
                     </div>
                 </div>
@@ -780,20 +933,20 @@
                             <label for="candidateSearchInput" class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 block">Search Candidate / Student ID / Email</label>
                             <div class="relative">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-2.5 text-slate-400 text-xs"></i>
-                                <input id="candidateSearchInput" type="text" oninput="applyCandidateFilters()" placeholder="Name, ID (e.g. BLR2022...), or email..." class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#485d8b]/20 focus:border-[#485d8b] bg-white text-slate-900 placeholder:text-slate-400 shadow-sm">
+                                <input id="candidateSearchInput" type="text" oninput="applyCandidateFilters()" placeholder="Name, ID (e.g. BLR2022...), or email..." class="modern-input w-full pl-9 pr-3 py-2 text-xs text-slate-900 placeholder:text-slate-400">
                             </div>
                         </div>
 
                         <div class="md:col-span-3">
                             <label for="candidateBatchFilter" class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 block">Batch Track</label>
-                            <select id="candidateBatchFilter" onchange="applyCandidateFilters()" class="w-full text-xs py-2 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#485d8b]/20 focus:border-[#485d8b] shadow-sm">
+                            <select id="candidateBatchFilter" onchange="applyCandidateFilters()" class="modern-input w-full text-xs py-2 px-3 text-slate-700">
                                 <option value="">All Batches</option>
                             </select>
                         </div>
 
                         <div class="md:col-span-2">
                             <label for="candidateStatusFilter" class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 block">Status</label>
-                            <select id="candidateStatusFilter" onchange="applyCandidateFilters()" class="w-full text-xs py-2 px-3 rounded-lg border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#485d8b]/20 focus:border-[#485d8b] shadow-sm">
+                            <select id="candidateStatusFilter" onchange="applyCandidateFilters()" class="modern-input w-full text-xs py-2 px-3 text-slate-700">
                                 <option value="all">All Status</option>
                                 <option value="pending" selected>Pending Only</option>
                                 <option value="sent">Sent Only</option>
@@ -802,7 +955,7 @@
 
                         <div class="md:col-span-2">
                             <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 block">Batch Dispatch</label>
-                            <button id="btnSendAllPending" type="button" onclick="sendBatchReports()" class="w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-lg shadow-sm transition flex items-center justify-center space-x-1.5">
+                            <button id="btnSendAllPending" type="button" onclick="sendBatchReports()" class="btn-modern btn-modern-whatsapp w-full py-2 px-3 text-xs">
                                 <i class="fa-solid fa-paper-plane text-[11px]"></i>
                                 <span>Send Pending</span>
                             </button>
@@ -847,11 +1000,11 @@
                     </div>
                     <div class="flex items-center space-x-2">
                         <span id="paginationInfo" class="text-[11px] text-slate-500 font-medium tabular-nums mr-1">Page 1 of 1</span>
-                        <button id="btnPagePrev" type="button" onclick="goToCandidatePage(currentPage - 1)" disabled class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 font-semibold text-[11px] transition flex items-center space-x-1 shadow-sm">
+                        <button id="btnPagePrev" type="button" onclick="goToCandidatePage(currentPage - 1)" disabled class="btn-modern btn-modern-glass px-3 py-1.5 text-[11px] rounded-lg">
                             <i class="fa-solid fa-chevron-left text-[9px]"></i>
                             <span>Prev</span>
                         </button>
-                        <button id="btnPageNext" type="button" onclick="goToCandidatePage(currentPage + 1)" disabled class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 font-semibold text-[11px] transition flex items-center space-x-1 shadow-sm">
+                        <button id="btnPageNext" type="button" onclick="goToCandidatePage(currentPage + 1)" disabled class="btn-modern btn-modern-glass px-3 py-1.5 text-[11px] rounded-lg">
                             <span>Next</span>
                             <i class="fa-solid fa-chevron-right text-[9px]"></i>
                         </button>
@@ -895,7 +1048,7 @@
                         <span class="text-xs text-slate-500 font-medium hidden sm:inline">Synced with 4 mentors</span>
                     </div>
 
-                    <button type="button" onclick="selectSidebarView('assignments', 'all')" class="px-4 py-2 rounded-full bg-[#3f444c] hover:bg-[#2d3137] text-white text-xs font-semibold shadow-sm transition inline-flex items-center gap-1.5 cursor-pointer">
+                    <button type="button" onclick="selectSidebarView('assignments', 'all')" class="btn-modern btn-modern-dark px-4 py-2 rounded-full text-xs">
                         <i class="fa-solid fa-users text-[11px]"></i>
                         <span>View Directory</span>
                     </button>
@@ -995,11 +1148,11 @@
                             <h4 id="lmsUploadSuccessTitle" class="text-base font-extrabold text-slate-900">Weekly Report Synced!</h4>
                             <p id="lmsUploadSuccessSubtitle" class="text-xs text-slate-600 mt-1 max-w-sm leading-relaxed"></p>
                             <div class="flex items-center gap-2.5 mt-4">
-                                <button type="button" onclick="selectSidebarView('assignments', 'all')" class="px-4 py-2 rounded-xl bg-[#25316d] hover:bg-[#1c244b] text-white text-xs font-bold shadow-sm transition inline-flex items-center gap-1.5 cursor-pointer">
+                                <button type="button" onclick="selectSidebarView('assignments', 'all')" class="btn-modern btn-modern-primary px-4 py-2 text-xs">
                                     <span>Open Candidate Directory</span>
                                     <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                 </button>
-                                <button type="button" onclick="resetLmsUploadBanners()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                                <button type="button" onclick="resetLmsUploadBanners()" class="btn-modern btn-modern-glass px-3.5 py-2 text-xs">
                                     Upload Another
                                 </button>
                             </div>
@@ -1102,7 +1255,7 @@
                         </div>
 
                         <!-- Primary Dark Charcoal CTA Button -->
-                        <button id="btnLmsPrimaryUpload" type="button" onclick="onLmsPrimaryUploadClick()" class="w-full py-3 rounded-xl bg-[#27272a] hover:bg-[#18181b] active:scale-[0.99] text-white text-xs font-bold shadow-lg shadow-slate-900/15 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <button id="btnLmsPrimaryUpload" type="button" onclick="onLmsPrimaryUploadClick()" class="btn-modern btn-modern-dark w-full py-3 rounded-xl text-xs">
                             <i class="fa-regular fa-folder-open"></i>
                             <span>Browse files</span>
                         </button>
@@ -1129,11 +1282,11 @@
                         </p>
                     </div>
                     <div class="flex items-center space-x-2 shrink-0">
-                        <button type="button" onclick="downloadSampleCsv()" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-xs rounded-lg border border-emerald-200 transition flex items-center space-x-1.5 shadow-sm">
+                        <button type="button" onclick="downloadSampleCsv()" class="btn-modern btn-modern-soft-emerald px-3.5 py-2 text-xs">
                             <i class="fa-solid fa-file-csv"></i>
                             <span>Sample CSV</span>
                         </button>
-                        <button type="button" onclick="downloadSampleExcel()" class="px-3 py-1.5 bg-[#edf1f7] hover:bg-[#dce4f0] text-[#25316d] font-semibold text-xs rounded-lg border border-[#cbd5e1] transition flex items-center space-x-1.5 shadow-sm">
+                        <button type="button" onclick="downloadSampleExcel()" class="btn-modern btn-modern-soft-blue px-3.5 py-2 text-xs">
                             <i class="fa-solid fa-file-excel"></i>
                             <span>Sample Excel</span>
                         </button>
@@ -1225,7 +1378,7 @@
                             </button>
                             <div id="pasteRecipientsBox" class="hidden mt-2.5 space-y-2">
                                 <textarea id="pasteEmailsInput" rows="3" placeholder="Paste emails, phone numbers, or comma-separated lines...&#10;user1@example.com&#10;+919876543210&#10;Jane Doe, jane@example.com, 9876543210" class="w-full text-xs rounded-lg border border-slate-200 p-2.5 font-mono focus:outline-none focus:ring-2 focus:ring-[#485d8b]/20 focus:border-[#485d8b]"></textarea>
-                                <button type="button" onclick="handleClientSidePaste()" class="px-3 py-1.5 bg-[#25316d] hover:bg-[#1c244b] text-white text-xs font-semibold rounded-lg transition shadow-sm">
+                                <button type="button" onclick="handleClientSidePaste()" class="btn-modern btn-modern-primary px-3.5 py-2 text-xs">
                                     Parse &amp; Load Recipients
                                 </button>
                             </div>
@@ -1373,11 +1526,11 @@
 
                         <!-- Action Buttons -->
                         <div class="flex items-center space-x-2">
-                            <button id="btnExecuteBulkSend" type="button" onclick="executeGeneralBulkSend()" class="flex-1 py-2.5 bg-[#25316d] hover:bg-[#1c244b] active:scale-[0.99] text-white font-bold text-xs rounded-lg shadow-sm transition flex items-center justify-center space-x-2 cursor-pointer">
+                            <button id="btnExecuteBulkSend" type="button" onclick="executeGeneralBulkSend()" class="btn-modern btn-modern-primary flex-1 py-2.5 text-xs">
                                 <i class="fa-solid fa-envelope text-[11px]"></i>
                                 <span>Launch Email Campaign</span>
                             </button>
-                            <button id="btnStopBulkSend" type="button" onclick="stopBulkSending()" class="hidden py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-lg shadow-sm transition flex items-center justify-center space-x-1.5 cursor-pointer">
+                            <button id="btnStopBulkSend" type="button" onclick="stopBulkSending()" class="hidden btn-modern btn-modern-soft-rose py-2.5 px-4 text-xs">
                                 <i class="fa-solid fa-hand"></i>
                                 <span>Stop</span>
                             </button>
@@ -1418,11 +1571,11 @@
                                 <span id="waQueueStats" class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full tabular-nums">0 Pending</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button type="button" onclick="launchNextWhatsAppQueueItem()" class="flex-1 py-2 bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-[11px] rounded-lg transition shadow-sm flex items-center justify-center space-x-1.5 cursor-pointer">
+                                <button type="button" onclick="launchNextWhatsAppQueueItem()" class="btn-modern btn-modern-whatsapp flex-1 py-2 text-[11px]">
                                     <i class="fa-brands fa-whatsapp text-xs"></i>
                                     <span>Send Next Pending</span>
                                 </button>
-                                <button type="button" onclick="clearWhatsAppQueue()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-[11px] rounded-lg transition">
+                                <button type="button" onclick="clearWhatsAppQueue()" class="btn-modern btn-modern-glass px-3 py-2 text-[11px]">
                                     Clear
                                 </button>
                             </div>
@@ -1499,7 +1652,7 @@
 
     <!-- ================= MANAGEMENT BULK FEEDBACK MODAL ================= -->
     <div id="bulkFeedbackModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3 sm:p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[94vh] flex flex-col border border-slate-200 overflow-hidden">
+        <div class="modal-card-pop bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[94vh] flex flex-col border border-slate-200 overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
                 <div class="flex items-center space-x-3">
                     <div class="w-9 h-9 rounded-xl bg-[#25316d] flex items-center justify-center text-white text-sm shadow-sm">
@@ -1603,7 +1756,7 @@
                 <button type="button" onclick="closeBulkFeedbackModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 transition">
                     Cancel
                 </button>
-                <button id="btnExecuteBulkDispatch" type="button" onclick="executeBulkFeedbackDispatch()" class="px-5 py-2.5 bg-[#ef5323] hover:bg-[#d94719] text-white font-bold text-xs rounded-xl shadow-md transition flex items-center space-x-2">
+                <button id="btnExecuteBulkDispatch" type="button" onclick="executeBulkFeedbackDispatch()" class="btn-modern btn-modern-accent px-5 py-2.5 text-xs">
                     <i class="fa-solid fa-paper-plane"></i>
                     <span>Dispatch Feedback to Selected</span>
                 </button>
@@ -1613,7 +1766,7 @@
 
     <!-- ================= MODAL 1: REPORT PREVIEW MODAL ================= -->
     <div id="previewModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-2 sm:p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-6xl w-full max-h-[96vh] flex flex-col border border-slate-200 overflow-hidden">
+        <div class="modal-card-pop bg-white rounded-2xl shadow-2xl max-w-6xl w-full max-h-[96vh] flex flex-col border border-slate-200 overflow-hidden">
             <div class="px-6 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
                 <div class="flex items-center space-x-3">
                     <div class="w-9 h-9 rounded-xl bg-[#25316d] flex items-center justify-center text-white text-sm shadow-sm">
@@ -1625,15 +1778,15 @@
                     </div>
                 </div>
                 <div class="flex items-center space-x-2">
-                    <button id="modalSendReportBtn" type="button" onclick="sendModalReport()" class="px-3.5 py-2 bg-[#25316d] hover:bg-[#1c244b] text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center space-x-1.5">
+                    <button id="modalSendReportBtn" type="button" onclick="sendModalReport()" class="btn-modern btn-modern-primary px-4 py-2 text-xs">
                         <i class="fa-solid fa-envelope"></i>
                         <span>Send Email</span>
                     </button>
-                    <button id="modalSendWhatsappBtn" type="button" onclick="sendModalWhatsApp()" class="px-3.5 py-2 bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center space-x-1.5">
+                    <button id="modalSendWhatsappBtn" type="button" onclick="sendModalWhatsApp()" class="btn-modern btn-modern-whatsapp px-4 py-2 text-xs">
                         <i class="fa-brands fa-whatsapp text-sm"></i>
                         <span>Send WhatsApp</span>
                     </button>
-                    <button type="button" onclick="closePreviewModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200 flex items-center justify-center transition">
+                    <button type="button" onclick="closePreviewModal()" class="btn-icon-modern w-8 h-8 text-slate-400 hover:text-slate-700">
                         <i class="fa-solid fa-xmark text-sm"></i>
                     </button>
                 </div>
@@ -1806,7 +1959,7 @@
 
     <!-- ================= MODAL 2: SMTP SETUP MODAL ================= -->
     <div id="smtpSettingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 border border-slate-200 space-y-4 max-h-[92vh] overflow-y-auto">
+        <div class="modal-card-pop bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 border border-slate-200 space-y-4 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div class="flex items-center space-x-2.5">
                     <div class="w-9 h-9 rounded-xl bg-[#edf1f7] text-[#25316d] flex items-center justify-center text-sm font-bold">
@@ -1881,15 +2034,15 @@
             </div>
 
             <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-                <button type="button" onclick="testSmtpConnection()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center space-x-1.5">
+                <button type="button" onclick="testSmtpConnection()" class="btn-modern btn-modern-glass px-3.5 py-2 text-xs">
                     <i class="fa-solid fa-plug"></i>
                     <span>Test Connection</span>
                 </button>
                 <div class="flex items-center space-x-2">
-                    <button type="button" onclick="closeSmtpSettingsModal()" class="px-3 py-2 text-slate-500 hover:text-slate-700 text-xs font-semibold">
+                    <button type="button" onclick="closeSmtpSettingsModal()" class="btn-modern btn-modern-glass px-3.5 py-2 text-xs">
                         Cancel
                     </button>
-                    <button type="button" onclick="saveSmtpConfigAndClose()" class="px-4 py-2 bg-[#25316d] hover:bg-[#1c244b] text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center space-x-1.5">
+                    <button type="button" onclick="saveSmtpConfigAndClose()" class="btn-modern btn-modern-primary px-4 py-2 text-xs">
                         <i class="fa-solid fa-floppy-disk"></i>
                         <span>Save Settings</span>
                     </button>
@@ -1901,7 +2054,7 @@
 
     <!-- ================= MODAL 3: SMTP PROMPT / SIMULATION MODAL ================= -->
     <div id="smtpPromptModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 space-y-4">
+        <div class="modal-card-pop bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 space-y-4">
             <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center text-xl mx-auto">
                 <i class="fa-solid fa-envelope-circle-check"></i>
             </div>
@@ -1923,15 +2076,15 @@
             </div>
 
             <div class="space-y-2 pt-1">
-                <button type="button" onclick="openSmtpSettingsModal(); closeSmtpPromptModal();" class="w-full py-2.5 px-4 bg-[#25316d] hover:bg-[#1c244b] text-white rounded-xl font-bold text-xs shadow-sm transition flex items-center justify-center space-x-2">
+                <button type="button" onclick="openSmtpSettingsModal(); closeSmtpPromptModal();" class="btn-modern btn-modern-primary w-full py-2.5 px-4 text-xs">
                     <i class="fa-solid fa-sliders"></i>
                     <span>Configure SMTP Credentials</span>
                 </button>
-                <button type="button" onclick="executeSimulatedSendFromPrompt()" class="w-full py-2.5 px-4 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 rounded-xl font-bold text-xs transition flex items-center justify-center space-x-2">
+                <button type="button" onclick="executeSimulatedSendFromPrompt()" class="btn-modern btn-modern-soft-blue w-full py-2.5 px-4 text-xs">
                     <i class="fa-solid fa-flask"></i>
                     <span>Verify in Simulation Mode</span>
                 </button>
-                <button type="button" onclick="closeSmtpPromptModal()" class="w-full py-2 text-slate-400 hover:text-slate-600 text-xs font-semibold transition">
+                <button type="button" onclick="closeSmtpPromptModal()" class="btn-modern btn-modern-glass w-full py-2 text-xs">
                     Cancel
                 </button>
             </div>
@@ -1940,7 +2093,7 @@
 
     <!-- ================= MODAL 4: WHATSAPP EVALUATION DISPATCH MODAL ================= -->
     <div id="whatsappSendModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden">
+        <div class="modal-card-pop bg-white rounded-2xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden">
             <div class="px-6 py-4 border-b border-emerald-100 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white flex items-center justify-between">
                 <div class="flex items-center space-x-3">
                     <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg">
@@ -1990,15 +2143,15 @@
             </div>
 
             <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-2">
-                <button type="button" onclick="copyWhatsAppMessage()" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg font-semibold text-xs transition inline-flex items-center space-x-1.5 shadow-sm">
+                <button type="button" onclick="copyWhatsAppMessage()" class="btn-modern btn-modern-glass px-3.5 py-2 text-xs">
                     <i class="fa-regular fa-copy"></i>
                     <span>Copy Message</span>
                 </button>
                 <div class="flex items-center space-x-2">
-                    <button type="button" onclick="closeWhatsAppSendModal()" class="px-3 py-2 text-slate-500 hover:text-slate-700 text-xs font-semibold">
+                    <button type="button" onclick="closeWhatsAppSendModal()" class="btn-modern btn-modern-glass px-3.5 py-2 text-xs">
                         Cancel
                     </button>
-                    <button type="button" onclick="launchCandidateWhatsApp()" class="px-4 py-2 bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs rounded-lg shadow-sm transition inline-flex items-center space-x-1.5">
+                    <button type="button" onclick="launchCandidateWhatsApp()" class="btn-modern btn-modern-whatsapp px-4 py-2 text-xs">
                         <i class="fa-brands fa-whatsapp text-sm"></i>
                         <span>Send on WhatsApp</span>
                     </button>
@@ -3016,7 +3169,7 @@
             if (badgeEl) badgeEl.textContent = "1";
             if (heading) heading.textContent = file.name;
             if (btn) {
-                btn.className = "w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs font-bold shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2 cursor-pointer";
+                btn.className = "btn-modern btn-modern-blue w-full py-3 rounded-xl text-xs";
                 btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i><span>Upload &amp; Sync Report</span>`;
             }
 
@@ -3036,7 +3189,7 @@
             if (subEl) subEl.textContent = "Select or drop weekly LMS sheets";
             if (heading) heading.textContent = "Drop files to upload";
             if (btn) {
-                btn.className = "w-full py-3 rounded-xl bg-[#27272a] hover:bg-[#18181b] active:scale-[0.99] text-white text-xs font-bold shadow-lg shadow-slate-900/15 transition flex items-center justify-center gap-2 cursor-pointer";
+                btn.className = "btn-modern btn-modern-dark w-full py-3 rounded-xl text-xs";
                 btn.innerHTML = `<i class="fa-regular fa-folder-open"></i><span>Browse files</span>`;
             }
         }
@@ -3581,7 +3734,7 @@
                 const barColor = cur.readiness_pct >= 65 ? "bg-emerald-500" : (cur.readiness_pct >= 35 ? "bg-[#485d8b]" : "bg-amber-500");
 
                 html += `
-                    <tr class="hover:bg-slate-50/90 transition" id="row-${sid}">
+                    <tr class="hover:bg-blue-50/40 transition-colors" id="row-${sid}">
                         <td class="px-3 py-3 text-center">
                             <input type="checkbox" ${isChecked ? "checked" : ""} class="candidate-select-cb w-4 h-4 rounded border-slate-300 text-[#25316d] focus:ring-[#485d8b] cursor-pointer" data-sid="${sid}" onchange="onCandidateSelectionChanged()">
                         </td>
@@ -3621,18 +3774,18 @@
                             ${statusBadge}
                         </td>
                         <td class="px-4 py-3 text-right whitespace-nowrap">
-                            <div class="inline-flex items-center space-x-1">
-                                <button type="button" onclick="openSingleFeedbackModal('${sid}')" class="p-1.5 bg-[#edf1f7] hover:bg-[#dce4f0] text-[#25316d] rounded-lg transition" title="Send Feedback Remarks">
+                            <div class="inline-flex items-center space-x-1.5">
+                                <button type="button" onclick="openSingleFeedbackModal('${sid}')" class="btn-icon-modern w-8 h-8 text-[#25316d] hover:text-[#1c244b]" title="Send Feedback Remarks">
                                     <i class="fa-solid fa-comment-dots text-xs"></i>
                                 </button>
-                                <button type="button" onclick="openPreviewModal('${sid}')" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition" title="Preview Executive Transcript">
+                                <button type="button" onclick="openPreviewModal('${sid}')" class="btn-icon-modern w-8 h-8 text-slate-600 hover:text-slate-900" title="Preview Executive Transcript">
                                     <i class="fa-solid fa-eye text-xs"></i>
                                 </button>
-                                <button type="button" onclick="sendOneReport('${sid}')" class="px-2 py-1.5 bg-[#25316d] hover:bg-[#1c244b] text-white font-semibold text-[11px] rounded-lg shadow-sm transition inline-flex items-center space-x-1" title="Send Report via Email">
+                                <button type="button" onclick="sendOneReport('${sid}')" class="btn-modern btn-modern-primary px-2.5 py-1.5 rounded-lg text-[11px]" title="Send Report via Email">
                                     <i class="fa-solid fa-envelope text-[10px]"></i>
                                     <span>Email</span>
                                 </button>
-                                <button type="button" onclick="openWhatsAppSendModal('${sid}')" class="px-2 py-1.5 bg-[#16a34a] hover:bg-[#15803d] text-white font-semibold text-[11px] rounded-lg shadow-sm transition inline-flex items-center space-x-1" title="Send Evaluation via WhatsApp">
+                                <button type="button" onclick="openWhatsAppSendModal('${sid}')" class="btn-modern btn-modern-whatsapp px-2.5 py-1.5 rounded-lg text-[11px]" title="Send Evaluation via WhatsApp">
                                     <i class="fa-brands fa-whatsapp text-[11px]"></i>
                                     <span>WhatsApp</span>
                                 </button>
@@ -5038,13 +5191,13 @@
 
             if (btnExec) {
                 if (channel === "email") {
-                    btnExec.className = "flex-1 py-2.5 bg-[#25316d] hover:bg-[#1c244b] active:scale-[0.99] text-white font-bold text-xs rounded-lg shadow-sm transition flex items-center justify-center space-x-2 cursor-pointer";
+                    btnExec.className = "btn-modern btn-modern-primary flex-1 py-2.5 text-xs";
                     btnExec.innerHTML = `<i class="fa-solid fa-envelope text-[11px]"></i><span>Launch Email Campaign</span>`;
                 } else if (channel === "whatsapp") {
-                    btnExec.className = "flex-1 py-2.5 bg-[#16a34a] hover:bg-[#15803d] active:scale-[0.99] text-white font-bold text-xs rounded-lg shadow-sm transition flex items-center justify-center space-x-2 cursor-pointer";
+                    btnExec.className = "btn-modern btn-modern-whatsapp flex-1 py-2.5 text-xs";
                     btnExec.innerHTML = `<i class="fa-brands fa-whatsapp text-sm"></i><span>Prepare WhatsApp Queue</span>`;
                 } else {
-                    btnExec.className = "flex-1 py-2.5 bg-[#ef5323] hover:bg-[#d94719] active:scale-[0.99] text-white font-bold text-xs rounded-lg shadow-sm transition flex items-center justify-center space-x-2 cursor-pointer";
+                    btnExec.className = "btn-modern btn-modern-accent flex-1 py-2.5 text-xs";
                     btnExec.innerHTML = `<i class="fa-solid fa-layer-group text-[11px]"></i><span>Launch Email + WhatsApp</span>`;
                 }
             }
